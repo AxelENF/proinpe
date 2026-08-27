@@ -1,0 +1,69 @@
+/* LandingPage-only mobile card rails. */
+.table-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .landing-page {
+    overflow-x: clip;
+  }
+
+  .landing-page .section {
+    padding-block: 3.5rem;
+  }
+
+  .landing-page .section-container {
+    min-width: 0;
+  }
+
+  .landing-page .section-title {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .landing-page .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .landing-page .table-scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: -1.75rem 0 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .landing-page .b2b-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+  }
+
+  .landing-page .product-species-grid,
+  .landing-page .branch-grid {
+    display: grid;
+    width: calc(100% + 8rem);
+    max-width: none;
+    min-width: 0;
+    margin-inline: -3.5rem;
+    grid-template-columns: repeat(1, minmax(84%, 320px));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(84%, 320px);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .landing-page .product-species-card,
+  .landing-page .branch-card {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+}

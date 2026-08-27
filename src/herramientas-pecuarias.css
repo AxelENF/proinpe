@@ -1,0 +1,247 @@
+.tools-page {
+  padding: 8rem 0 4rem;
+}
+
+.tools-page .tools-hero,
+.tools-page .tools-shell,
+.tools-page .tools-card,
+.tools-page .tools-card > *,
+.tools-page .tools-dashboard,
+.tools-page .tools-dashboard-grid,
+.tools-page .tools-dashboard-grid > *,
+.tools-page .tools-dashboard .grid-2 > *,
+.tools-page .tools-results-panel,
+.tools-page .tools-net-result,
+.tools-page .tools-net-result > * {
+  min-width: 0;
+}
+
+.tools-page .tools-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.tools-page .tools-hero-title {
+  font-size: 3rem;
+}
+
+.tools-page .tools-tabs .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.tools-page .tools-card {
+  box-sizing: border-box;
+  padding: 2.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);
+}
+
+.tools-page .tools-card-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tools-page .tools-dashboard-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.tools-page .tools-input-panel,
+.tools-page .tools-results-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tools-page .animal-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tools-page .animal-selector .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem;
+  white-space: normal;
+}
+
+.tools-page .range-slider-container,
+.tools-page .custom-range {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tools-page .tools-info-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  background: #f8fafc;
+}
+
+.tools-page .tools-results-panel {
+  gap: 1.5rem;
+  border: 2px solid var(--color-primary);
+  background: #ffffff;
+}
+
+.tools-page .tools-cost-grid {
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.tools-page .tools-net-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.tools-page .tools-net-status {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.08);
+  color: #16a34a;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tools-page .tools-results-panel .btn-primary,
+.tools-page .tools-results-panel .metric-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .tools-page {
+    padding: 6rem 0 2.5rem;
+  }
+
+  .tools-page .tools-hero,
+  .tools-page .tools-shell {
+    box-sizing: border-box;
+    padding-inline: 1rem;
+  }
+
+  .tools-page .tools-hero {
+    margin-bottom: 2rem !important;
+  }
+
+  .tools-page .tools-hero-title {
+    font-size: clamp(2rem, 10vw, 2.5rem);
+  }
+
+  .tools-page .tools-hero-accent {
+    overflow-wrap: anywhere;
+  }
+
+  .tools-page .tools-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tools-page .tools-tabs .tab-btn {
+    flex: 0 0 auto;
+  }
+
+  .tools-page .tools-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .tools-page .tools-card-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .tools-page .tools-card-header h2 {
+    font-size: 1.35rem !important;
+    line-height: 1.25;
+  }
+
+  .tools-page .tools-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tools-page .tools-input-panel {
+    gap: 1.5rem;
+  }
+
+  .tools-page .animal-selector {
+    gap: 0.35rem;
+  }
+
+  .tools-page .animal-selector .tab-btn {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .tools-page .animal-selector .tab-btn svg {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+  }
+
+  .tools-page .slider-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tools-page .slider-value-badge {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .tools-page .tools-info-card,
+  .tools-page .tools-results-panel {
+    padding: 1rem;
+  }
+
+  .tools-page .tools-cost-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .tools-page .tools-net-result {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .tools-page .tools-net-status {
+    align-self: flex-start;
+  }
+}

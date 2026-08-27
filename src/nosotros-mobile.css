@@ -1,0 +1,21 @@
+@media (max-width: 600px) {
+  .nosotros-page .section-container {
+    min-width: 0;
+  }
+
+  .nosotros-page .hero-title {
+    font-size: clamp(2rem, 8.5vw, 3rem) !important;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  .nosotros-page .glass-card,
+  .nosotros-page .grid-3 > * {
+    min-width: 0;
+  }
+
+  .nosotros-page .glass-card h2,
+  .nosotros-page .glass-card p {
+    overflow-wrap: anywhere;
+  }
+}

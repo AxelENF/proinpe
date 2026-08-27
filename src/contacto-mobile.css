@@ -1,0 +1,65 @@
+@media (max-width: 600px) {
+  .contacto-page {
+    padding-top: 6rem !important;
+    padding-bottom: 2rem !important;
+    overflow-x: clip;
+  }
+
+  .contacto-page .section-container {
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+
+  .contacto-page > .section-container:first-of-type {
+    margin-bottom: 2rem !important;
+  }
+
+  .contacto-page .hero-title {
+    font-size: clamp(2rem, 8.5vw, 3rem) !important;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  .contacto-page .grid-2 > *,
+  .contacto-page .glass-card,
+  .contacto-page form,
+  .contacto-page .form-group {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .contacto-page .glass-card {
+    padding: 1.25rem !important;
+  }
+
+  .contacto-page form {
+    gap: 0.9rem !important;
+  }
+
+  .contacto-page .form-control {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .contacto-page .contact-link {
+    min-height: 44px;
+    align-items: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contacto-page .contact-link:focus-visible {
+    outline: 3px solid rgba(30, 64, 175, 0.25);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .contacto-page .contacto-form-submit {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin-top: 0.5rem !important;
+  }
+}

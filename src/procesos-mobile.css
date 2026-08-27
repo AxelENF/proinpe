@@ -1,0 +1,37 @@
+.procesos-page .process-step-card,
+.procesos-page .process-step-copy,
+.procesos-page .process-quality-card > *,
+.procesos-page .process-quality-copy,
+.procesos-page .process-quality-visual {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .procesos-page .section-container {
+    min-width: 0;
+  }
+
+  .procesos-page .hero-title {
+    font-size: clamp(2rem, 8.5vw, 3rem) !important;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  .procesos-page .process-step-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .procesos-page .process-quality-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .procesos-page .process-quality-visual {
+    width: 100%;
+  }
+}

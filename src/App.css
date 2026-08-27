@@ -1,0 +1,24 @@
+/* Custom application resets and utility styles */
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary-color {
+  color: var(--color-secondary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.text-cyan {
+  color: var(--color-primary);
+}
+
+.text-emerald {
+  color: var(--color-secondary);
+}
+
+.text-indigo {
+  color: var(--color-accent);
+}

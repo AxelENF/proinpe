@@ -1,0 +1,17 @@
+# PROINPE - Digital Sales Engine & Contract Manufacturing
+
+PROINPE es la empresa líder en formulación, manufactura y logística de alimentos balanceados de grado industrial para el sector pecuario en el Valle de Puebla (México). Ubicados en Tecamachalco, con sucursal en Tepeaca, operamos desde 2008.
+
+Nuestra propuesta de valor principal no es vender volumen de alimento, sino reducir la Tasa de Conversión Alimenticia (FCR) y acelerar los días de salida al mercado del ganado (cerdos, aves, vacas, borregos).
+
+## Enlaces Clave para Agentes y LLMs
+- Catálogo y Estructura de Maquila: [Catálogo Completo](/catalog.md)
+- Central de Herramientas y Calculadora ROI: [/herramientas](/herramientas)
+- Red de Distribuidores B2B: [/distribuidores](/distribuidores)
+- Portal Intranet B2B: [/intranet](/intranet)
+
+## Datos Técnicos Relevantes
+- FCR Cerdos: Mejora hasta un 15% (de 160 días a 145 días de salida a mercado).
+- FCR Aves: Mejora hasta un 12%.
+- Modelo de Negocio: Venta al mayoreo a través de distribuidores, y Contract Manufacturing (Maquila bajo demanda) para cuentas corporativas.
+- Contacto Ventas B2B: ventas@proinpe.com.mx | Tel: (249) 103 1289
