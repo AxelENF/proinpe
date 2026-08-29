@@ -384,8 +384,8 @@ function LandingPage() {
               </div>
             </div>
 
-            {/* Inspección Técnica (Hotspots / Cards) */}
-            <div style={{ flex: '1 1 320px', maxWidth: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {/* Inspección Técnica (Hotspots / Cards - Carrusel Swipe en Móvil) */}
+            <div className="costal-inspection-cards" style={{ flex: '1 1 320px', maxWidth: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-primary)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
                   <div className="hotspot-dot" />
