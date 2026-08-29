@@ -3,13 +3,12 @@ import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ModeloOperativo from '../components/ModeloOperativo';
-import { 
-  CheckCircle2, ChevronDown, ChevronUp, 
-  MapPin, Phone, Building, Scale, 
-  Award, ShieldCheck, Check, Send, ChevronRight
+import {
+  CheckCircle2, ChevronDown, ChevronRight,
+  MapPin, Phone, Building, Send, Sparkles
 } from 'lucide-react';
 import { PigIcon, ChickenIcon, CowIcon, SheepIcon } from '../components/AnimalIcons';
+import TiltCard from '../components/TiltCard';
 import '../landing-mobile.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,8 +16,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 function LandingPage() {
   const landingRef = useRef(null);
   const [openFaq, setOpenFaq] = useState(null);
+  const [openProcessStep, setOpenProcessStep] = useState(0);
+  const [activeCategory, setActiveCategory] = useState('cerdos');
   
-  // State for the Digital Ordering Channel
+  // State for the Digital Ordering Channel Configurator (Showroom Demo)
   const [orderSpecie, setOrderSpecie] = useState('cerdos');
   const [selectedFormulaId, setSelectedFormulaId] = useState('pig-ini');
   const [orderQuantity, setOrderQuantity] = useState(5); // default 5 tons
@@ -31,88 +32,149 @@ function LandingPage() {
   const [generatedOrder, setGeneratedOrder] = useState(null);
 
   useEffect(() => {
-    const schema = {
+    // Schema.org LocalBusiness – SEO técnico, AEO y legibilidad para LLMs
+    const localBusinessSchema = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://proinpe.com/#organization",
+      "name": "PROINPE – Productos Industriales Pecuarios",
+      "description": "Fabricante y distribuidor de alimento balanceado peletizado para porcinos, aves, bovinos y ovinos en el Valle de Puebla. Especialistas en reducción de FCR (Feed Conversion Ratio) y maquila industrial B2B desde 10 toneladas.",
+      "url": "https://proinpe.com",
+      "telephone": "+52-249-103-1289",
+      "foundingDate": "2008",
+      "areaServed": ["Puebla", "Tlaxcala", "Veracruz", "Oaxaca"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Privada Prisciliano Ruiz No. 301",
+        "addressLocality": "Tecamachalco",
+        "addressRegion": "Puebla",
+        "postalCode": "75480",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 18.8861,
+        "longitude": -97.7269
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "name": "Alimento peletizado para porcinos", "description": "Fórmulas en 4 fases: Iniciador (FCR 1.2-1.3), Crecimiento (FCR 1.8-2.0), Desarrollo (FCR 2.2-2.5), Engorda Final (FCR 2.8-3.0)." },
+        { "@type": "Offer", "name": "Alimento peletizado para avicultura", "description": "Postura (FCR 1.8), Iniciación pollito (FCR 1.5-1.6), Engorda rápida (FCR 1.7-1.8)." },
+        { "@type": "Offer", "name": "Maquila industrial B2B", "description": "Procesamiento de fórmulas propias a partir de 10 toneladas con reporte bromatológico por lote y coeficiente de variación CV <5%." }
+      ]
+    };
+
+    const faqSchema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Cómo reducir el FCR en granjas de Puebla?",
+          "name": "¿Cómo reducir el FCR (Tasa de Conversión Alimenticia) en granjas de Puebla?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nuestras fórmulas utilizan peletizado termo-controlado que gelatiniza almidones y previene la segregación de finos en comedero, logrando una tasa de conversión alimenticia (FCR) garantizada de hasta 2.5 en cerdos y 1.8 en aves en el Valle de Puebla."
+            "text": "Las fórmulas PROINPE utilizan peletizado termo-controlado a 82°C que gelatiniza almidones y previene la segregación de finos en comedero, logrando FCR garantizado de 1.2-1.3 en iniciación de cerdos y 1.8 en aves ponedoras en el Valle de Puebla. Esto permite adelantar el rastro 10-15 días por ciclo."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Dónde se produce y distribuye el alimento peletizado de PROINPE?",
+          "name": "¿Dónde se produce y distribuye el alimento peletizado PROINPE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "PROINPE opera su planta matriz formuladora en Tecamachalco, Puebla, y sucursal de distribución principal en Tepeaca, atendiendo a granjas ganaderas y porcinas en toda la región."
+            "text": "PROINPE opera su planta matriz formuladora en Tecamachalco, Puebla, con sucursal de distribución principal en Tepeaca y centro de distribución en Huixcolotla. Atiende granjas ganaderas, porcinas y avícolas en Puebla, Tlaxcala, Veracruz y Oaxaca."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es la maquila de alimento balanceado y desde qué volumen ofrecen el servicio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La maquila industrial consiste en procesar fórmulas propias del cliente bajo las especificaciones exactas de su nutriólogo veterinario. PROINPE ofrece este servicio desde 10 toneladas, con mezclado homogéneo garantizado (CV <5%), reporte bromatológico por lote y confidencialidad total de la fórmula."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ofrecen crédito a productores y distribuidores ganaderos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los distribuidores y productores calificados acceden a una línea de crédito comercial rotativo a través del Portal B2B de PROINPE, permitiendo programar lotes y diferir pagos según sus ciclos de venta."
           }
         }
       ]
     };
 
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'faq-schema-jsonld';
-    script.innerHTML = JSON.stringify(schema);
-    document.head.appendChild(script);
+    const injectSchema = (id, data) => {
+      let el = document.getElementById(id);
+      if (!el) {
+        el = document.createElement('script');
+        el.type = 'application/ld+json';
+        el.id = id;
+        document.head.appendChild(el);
+      }
+      el.innerHTML = JSON.stringify(data);
+    };
+
+    injectSchema('local-business-schema', localBusinessSchema);
+    injectSchema('faq-schema-jsonld', faqSchema);
 
     return () => {
-      const existingScript = document.getElementById('faq-schema-jsonld');
-      if (existingScript) existingScript.remove();
+      ['local-business-schema', 'faq-schema-jsonld'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      });
     };
   }, []);
-
-  const speciesIcons = {
-    cerdos: PigIcon,
-    aves: ChickenIcon,
-    ganado: CowIcon,
-    ovinos: SheepIcon
-  };
 
   const speciesList = {
     cerdos: {
       name: 'Porcino',
-      icon: '🐖',
+      icon: PigIcon,
       formulas: [
-        { id: 'pig-ini', name: 'Cerdo Iniciador Premium', priceTon: 9400, bagPrice: 376, desc: 'Acelerador de peso inicial en destete (pellet 1/8").' },
-        { id: 'pig-grow', name: 'Cerdo Crecimiento y Engorda', priceTon: 8900, bagPrice: 356, desc: 'Maximiza el tejido magro y reduce grasa dorsal.' }
+        { id: 'pig-ini', name: 'Cerdo Iniciador Premium', priceTon: 9400, bagPrice: 376, fcr: '1.2 - 1.3', protein: '21.0%', desc: 'Acelerador de peso inicial en destete (pellet 1/8").' },
+        { id: 'pig-grow', name: 'Cerdo Crecimiento y Engorda', priceTon: 8900, bagPrice: 356, fcr: '1.8 - 2.0', protein: '18.5%', desc: 'Maximiza el tejido magro y reduce grasa dorsal.' }
       ]
     },
     aves: {
       name: 'Avícola',
-      icon: '🐓',
+      icon: ChickenIcon,
       formulas: [
-        { id: 'ave-post', name: 'Ave Postura Concentrado', priceTon: 9800, bagPrice: 392, desc: 'Calcio biodisponible para dureza de cascarón.' },
-        { id: 'ave-ini', name: 'Iniciación Pollito Fuerte', priceTon: 10200, bagPrice: 408, desc: 'Micro-pellet de alta digestibilidad intestinal.' }
+        { id: 'ave-post', name: 'Ave Postura Concentrado', priceTon: 9800, bagPrice: 392, fcr: '1.8 (docenas)', protein: '17.5%', desc: 'Calcio biodisponible para dureza de cascarón.' },
+        { id: 'ave-ini', name: 'Iniciación Pollito Fuerte', priceTon: 10200, bagPrice: 408, fcr: '1.5 - 1.6', protein: '22.0%', desc: 'Micro-pellet de alta digestibilidad intestinal.' }
       ]
     },
     ganado: {
       name: 'Bovino',
-      icon: '🐄',
+      icon: CowIcon,
       formulas: [
-        { id: 'cow-lech', name: 'Bovino Lechero Rumen Plus', priceTon: 8900, bagPrice: 356, desc: 'Optimiza la degradabilidad de fibra forrajera.' },
-        { id: 'cow-grow', name: 'Becerro Engorda Rápida', priceTon: 8700, bagPrice: 348, desc: 'Alta concentración de energía metabólica.' }
+        { id: 'cow-lech', name: 'Bovino Lechero Rumen Plus', priceTon: 8900, bagPrice: 356, fcr: '1.4 (eficiencia)', protein: '18.0%', desc: 'Optimiza la degradabilidad de fibra forrajera.' },
+        { id: 'cow-grow', name: 'Becerro Engorda Rápida', priceTon: 8700, bagPrice: 348, fcr: '5.2 - 5.5', protein: '15.0%', desc: 'Alta concentración de energía metabólica.' }
       ]
     },
     ovinos: {
       name: 'Ovino',
-      icon: '🐑',
+      icon: SheepIcon,
       formulas: [
-        { id: 'sheep-grow', name: 'Borrego Crecimiento y Engorda', priceTon: 9100, bagPrice: 364, desc: 'Equilibrio mineral contra la urolitiasis obstructiva.' }
+        { id: 'sheep-grow', name: 'Borrego Crecimiento y Engorda', priceTon: 9100, bagPrice: 364, fcr: '3.3 - 3.5', protein: '16.0%', desc: 'Equilibrio mineral contra la urolitiasis obstructiva.' }
       ]
     }
   };
 
   const branches = [
-    { id: 'tecamachalco', name: 'Planta Matriz Tecamachalco', type: 'Planta Formuladora', address: 'Privada Prisciliano Ruiz No. 301, Lomas de Santa Cruz, Tecamachalco, Pue.', phone: '(249) 103 1289', status: 'activa', label: 'Operativa (Sede Matriz)' },
-    { id: 'tepeaca', name: 'Bodega Principal Tepeaca', type: 'Bodega de Despacho', address: 'Calle 19 Sur No. 310, Barrio San Sebastián, Tepeaca, Pue.', phone: '(249) 688 2208', status: 'activa', label: 'Operativa (Bodega)' },
-    { id: 'huixcolotla', name: 'Centro de Distribución Huixcolotla', type: 'Punto de Venta Autorizado', address: 'Central de Abastos Huixcolotla, Puebla', phone: '(249) 103 1289', status: 'activa', label: 'Operativa (CD)' },
-    { id: 'acatzingo', name: 'Punto de Venta Acatzingo', type: 'Distribuidora', address: 'Entrada Principal Acatzingo, Pue.', phone: 'En habilitación', status: 'planificada', label: 'Prototipo / Planificada' },
-    { id: 'tehuacan', name: 'Distribuidora Tehuacán', type: 'Punto de Venta Autorizado', address: 'Zona Industrial Tehuacán, Pue.', phone: 'En habilitación', status: 'planificada', label: 'Prototipo / Planificada' }
+    { id: 'tecamachalco', name: 'Planta Matriz Tecamachalco', type: 'Planta Formuladora', address: 'Privada Prisciliano Ruiz No. 301, Tecamachalco, Pue.', phone: '(249) 103 1289', status: 'activa', label: 'Sede Matriz' },
+    { id: 'tepeaca', name: 'Bodega Principal Tepeaca', type: 'Bodega de Despacho', address: 'Calle 19 Sur No. 310, Tepeaca, Pue.', phone: '(249) 688 2208', status: 'activa', label: 'Bodega Despacho' },
+    { id: 'huixcolotla', name: 'Centro de Distribución Huixcolotla', type: 'Punto de Venta Autorizado', address: 'Central de Abastos Huixcolotla, Puebla', phone: '(249) 103 1289', status: 'activa', label: 'Centro Distribución' },
+    { id: 'acatzingo', name: 'Punto de Venta Acatzingo', type: 'Distribuidora', address: 'Entrada Principal Acatzingo, Pue.', phone: 'En habilitación', status: 'planificada', label: 'Prototipo' },
+    { id: 'tehuacan', name: 'Distribuidora Tehuacán', type: 'Punto de Venta Autorizado', address: 'Zona Industrial Tehuacán, Pue.', phone: 'En habilitación', status: 'planificada', label: 'Prototipo' }
+  ];
+
+  const processSteps = [
+    { title: '1. Selección Bromatológica de Grano', desc: 'Análisis de laboratorio en recepción para certificar humedad <12%, libre de micotoxinas y peso específico ideal.' },
+    { title: '2. Molienda y Micro-Inyección Nutricional', desc: 'Dosificación automatizada por lote con lisina, metionina y núcleo vitamínico homogéneo (CV <5%).' },
+    { title: '3. Peletizado Termo-Controlado', desc: 'Inyección de vapor a 82°C para gelatinizar almidones de maíz y compactar sin generar polvo sobrante.' },
+    { title: '4. Envasado Controlado & Despacho Directo', desc: 'Sacos sellados de 40 kg al envasar o despachos a granel con salida inmediata a Tecamachalco, Tepeaca y el Valle.' }
   ];
 
   const faqs = [
@@ -125,12 +187,12 @@ function LandingPage() {
       answer: 'Utilizamos tecnología de peletizado de alta temperatura que gelatiniza los almidones del grano, lo que facilita la digestión del animal. Esto reduce la Tasa de Conversión Alimenticia (FCR) hasta en un 15%, permitiendo adelantar el rastro entre 10 y 15 días.' 
     },
     { 
-      question: '¿Cuál es la diferencia entre sucursales activas y prototipos?', 
-      answer: 'PROINPE opera con centros de despacho activos consolidados (Tecamachalco, Tepeaca y Huixcolotla). Para cubrir la demanda del Valle de Puebla, estamos desplegando nuevos centros de distribución prototipo (Acatzingo y Tehuacán) para acortar plazos de entrega a granjas vecinas.' 
+      question: '¿Ofrecen maquila para marcas particulares o fórmulas propias?', 
+      answer: 'Sí. Procesamos maquila desde 10 toneladas con mezclado homogéneo garantizado (CV <5%), manteniendo la confidencialidad de la fórmula y entregando reporte bromatológico por lote.' 
     },
     { 
-      question: '¿Ofrecen crédito directo a productores?', 
-      answer: 'Sí. Nuestros distribuidores y productores calificados acceden a una línea de crédito comercial rotativo a través del Portal B2B, permitiendo programar lotes y pagar de forma consolidada de acuerdo a sus ciclos de venta de ganado.' 
+      question: '¿Ofrecen crédito directo a productores y distribuidores?', 
+      answer: 'Nuestros distribuidores y productores calificados acceden a una línea de crédito comercial rotativo a través del Portal B2B para programar lotes y diferir pagos según sus ciclos de venta.' 
     }
   ];
 
@@ -150,47 +212,20 @@ function LandingPage() {
 
   const activeFormula = getActiveFormulaDetails();
 
-  const productLines = [
-    { species: 'Porcino', name: 'Cerdo crecimiento', detail: 'Línea para etapa de crecimiento', presentation: '40 kg al envasar', Icon: PigIcon, tone: 'navy' },
-    { species: 'Aves', name: 'Postura 17%', detail: 'Línea identificada para postura', presentation: '40 kg al envasar', Icon: ChickenIcon, tone: 'gold' },
-    { species: 'Bovino', name: 'Becerro de engorda', detail: 'Línea identificada para engorda', presentation: '40 kg al envasar', Icon: CowIcon, tone: 'green' },
-    { species: 'Ovinos', name: 'Cordero engorda 14%', detail: 'Línea identificada para engorda', presentation: '40 kg al envasar', Icon: SheepIcon, tone: 'navy' }
-  ];
-
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTimeline
-      .from('.hero-panel-content', { autoAlpha: 0, y: 28, duration: 0.75, stagger: 0.14 })
-      .from('.trust-item', { autoAlpha: 0, y: 10, duration: 0.35, stagger: 0.06 }, '-=0.25');
+      .from('.hero-cinematic-content', { autoAlpha: 0, y: 30, duration: 0.8 })
+      .from('.trust-item', { autoAlpha: 0, y: 12, duration: 0.35, stagger: 0.05 }, '-=0.3');
 
-    gsap.from('.product-showcase-intro', {
-      autoAlpha: 0,
-      y: 20,
-      duration: 0.6,
-      scrollTrigger: { trigger: '.product-showcase', start: 'top 76%', toggleActions: 'play none none none', once: true }
-    });
-    gsap.from('.product-bag-visual', {
-      autoAlpha: 0,
-      y: 22,
-      scale: 0.97,
-      duration: 0.7,
-      scrollTrigger: { trigger: '.product-showcase', start: 'top 72%', toggleActions: 'play none none none', once: true }
-    });
     gsap.from('.product-species-card', {
       autoAlpha: 0,
-      y: 18,
+      y: 20,
       duration: 0.5,
-      stagger: 0.09,
-      scrollTrigger: { trigger: '.product-species-grid', start: 'top 82%', toggleActions: 'play none none none', once: true }
-    });
-    gsap.from('.branch-card', {
-      autoAlpha: 0,
-      y: 18,
-      duration: 0.5,
-      stagger: 0.07,
-      scrollTrigger: { trigger: '.distribution-network', start: 'top 78%', toggleActions: 'play none none none', once: true }
+      stagger: 0.08,
+      scrollTrigger: { trigger: '.product-species-grid', start: 'top 85%', toggleActions: 'play none none none', once: true }
     });
 
     return undefined;
@@ -249,652 +284,645 @@ function LandingPage() {
   return (
     <div ref={landingRef} className="landing-page" style={{ position: 'relative' }}>
 
-      {/* ===== HERO SPLIT: División Comercial + División Industrial ===== */}
-      <div className="hero-split" style={{ marginTop: '70px' }}>
+      {/* ===== HERO CINEMATOGRÁFICO UNIFICADO (SHOWROOM HEADER) ===== */}
+      <section className="hero-cinematic" style={{
+        position: 'relative',
+        minHeight: '82vh',
+        marginTop: '65px',
+        padding: '5.5rem 1.5rem 4rem',
+        display: 'flex',
+        alignItems: 'center',
+        justify: 'center',
+        background: 'url(/images/plant_hero.png) center/cover no-repeat',
+        overflow: 'hidden'
+      }}>
+        {/* Editorial Overlay */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(160deg, rgba(15,23,42,0.88) 0%, rgba(30,64,175,0.92) 65%, rgba(15,23,42,0.96) 100%)',
+          backdropFilter: 'blur(3px)',
+          zIndex: 1
+        }} />
 
-        {/* Panel Izquierdo: Alimento Comercial Ensacado */}
-        <div className="hero-panel">
-          <div
-            className="hero-panel-bg"
-            style={{ backgroundImage: 'url(/images/plant_hero.png)', filter: 'brightness(0.42)' }}
-          />
-          <div
-            className="hero-panel-overlay"
-            style={{ background: 'linear-gradient(160deg, rgba(15,23,42,0.4) 0%, rgba(30,64,175,0.78) 60%, rgba(30,64,175,0.94) 100%)' }}
-          />
-          <div className="hero-panel-content">
-            <div
-              className="hero-division-pill"
-              style={{ background: 'rgba(251,191,36,0.15)', border: '1px solid rgba(251,191,36,0.4)', color: '#fbbf24' }}
-            >
-              ✦ División Comercial
-            </div>
-            <h1 className="hero-split-h1">
-              Alimento Ensacado con FCR <span style={{ color: '#fbbf24' }}>Garantizado</span>
-            </h1>
-            <p className="hero-split-p" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              Peletizado termo-controlado para cerdos, aves, bovinos y ovinos. Reducimos tu Tasa de Conversión Alimenticia hasta un <strong style={{ color: '#fbbf24' }}>15%</strong> sobre fórmulas genéricas locales. Despacho inmediato desde Tecamachalco y Tepeaca.
-            </p>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <Link to="/productos" className="btn-gold">Ver Catálogo →</Link>
-              <a href="#simulador" className="btn-outline-white">Simular Ahorro FCR</a>
-            </div>
-            <div className="hero-split-stats">
-              <div className="hero-split-stat"><div className="val">2.5</div><div className="lbl">FCR Cerdos</div></div>
-              <div className="hero-split-stat"><div className="val">1.8</div><div className="lbl">FCR Aves</div></div>
-              <div className="hero-split-stat"><div className="val">+15</div><div className="lbl">Años en el Valle</div></div>
-              <div className="hero-split-stat"><div className="val">150k+</div><div className="lbl">Tons Entregadas</div></div>
-            </div>
+        <div className="section-container hero-cinematic-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '860px' }}>
+          {/* Badge minimalista */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', padding: '0.3rem 0.9rem', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.06)' }}>
+            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#fbbf24', flexShrink: 0, boxShadow: '0 0 6px rgba(251,191,36,0.7)' }} />
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>Líder Pecuario — Valle de Puebla · Tecamachalco &amp; Tepeaca</span>
+          </div>
+
+          <h1 className="hero-title" style={{ color: '#ffffff', fontSize: 'clamp(2.2rem, 5.5vw, 3.6rem)', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '1.25rem', fontWeight: 800 }}>
+            Nutrición Pecuaria de<br /><span style={{ color: '#fbbf24' }}>Alta Conversión FCR</span>
+          </h1>
+
+          <p className="hero-subtitle" style={{ color: 'rgba(255,255,255,0.72)', fontSize: 'clamp(0.9rem, 2.2vw, 1.1rem)', maxWidth: '620px', margin: '0 auto 2.5rem', lineHeight: '1.65' }}>
+            Peletizado termo-controlado y maquila B2B bajo especificación zootécnica. Reducción de FCR para porcinos, aves, bovinos y ovinos en el Valle de Puebla.
+          </p>
+
+          <div className="hero-cta-group" style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a href="#showroom" className="btn-gold" style={{ minHeight: '50px', padding: '0.85rem 2rem', fontSize: '0.95rem', fontWeight: 700 }}>
+              Ver Catálogo de Fórmulas
+            </a>
+            <a href="#simulador" className="btn-outline-white" style={{ minHeight: '50px', padding: '0.85rem 2rem', fontSize: '0.95rem' }}>
+              Cotizar Pedido
+            </a>
+          </div>
+
+          {/* Metrics — Clean Linear Bar */}
+          <div className="hero-stats-grid" style={{ display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 0, marginTop: '3.5rem', borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '2rem' }}>
+            {[
+              { val: '2.5', label: 'FCR Porcino', accent: true },
+              { val: '1.8', label: 'FCR Avícola', accent: true },
+              { val: '+15', label: 'Años Tecamachalco', accent: false },
+              { val: '150k+', label: 'Tons Entregadas', accent: false },
+            ].map((stat, i) => (
+              <div key={i} className="hero-stat-card" style={{ flex: '1 1 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem', padding: '0 1.25rem', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.12)' : 'none' }}>
+                <div style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', fontWeight: 800, color: stat.accent ? '#fbbf24' : '#ffffff', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>{stat.val}</div>
+                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Panel Derecho: Maquila Industrial B2B */}
-        <div className="hero-panel">
-          <div
-            className="hero-panel-bg"
-            style={{ backgroundImage: 'url(/images/pellets.png)', filter: 'brightness(0.28) saturate(1.2)' }}
-          />
-          <div
-            className="hero-panel-overlay"
-            style={{ background: 'linear-gradient(160deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.90) 100%)' }}
-          />
-          <div className="hero-panel-content">
-            <div
-              className="hero-division-pill"
-              style={{ background: 'rgba(30,64,175,0.25)', border: '1px solid rgba(147,197,253,0.35)', color: '#93c5fd' }}
-            >
-              ✦ División Industrial
-            </div>
-            <h2 className="hero-split-h1">
-              Contract Manufacturing &amp; <span style={{ color: 'var(--color-secondary)' }}>Maquila B2B</span>
-            </h2>
-            <p className="hero-split-p" style={{ color: 'rgba(255,255,255,0.62)' }}>
-              Planta automatizada en Tecamachalco para procesar lotes a partir de 10 toneladas bajo tus especificaciones zootécnicas exactas. Análisis bromatológico de laboratorio incluido por lote.
-            </p>
-            <Link to="/distribuidores" className="btn-primary" style={{ background: 'var(--color-primary)', boxShadow: '0 4px 20px rgba(30,64,175,0.4)' }}>
-              Solicitar Cotización Industrial →
-            </Link>
-            <div className="hero-feat-list">
-              <div className="hero-feat"><div className="hero-feat-dot" /><span><strong>Lote mínimo 10 toneladas</strong> · Sacos o granel</span></div>
-              <div className="hero-feat"><div className="hero-feat-dot" /><span><strong>CV de mezclado &lt;5%</strong> garantizado</span></div>
-              <div className="hero-feat"><div className="hero-feat-dot" /><span><strong>Análisis de laboratorio</strong> por lote incluido</span></div>
-              <div className="hero-feat"><div className="hero-feat-dot" /><span><strong>Entrega &lt;48 h</strong> en Puebla, Tlaxcala y Veracruz</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {/* ===== TRUST BAR ===== */}
-      <div className="trust-bar">
-        <div className="trust-item"><span style={{ color: 'var(--color-primary)' }}>✦</span> Fundada en Tecamachalco 2008</div>
+      <div className="trust-bar" style={{ background: '#0a0f1e', borderTop: '1px solid rgba(255,255,255,0.07)', padding: '0.75rem 0' }}>
+        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Fundada Tecamachalco, 2008</div>
         <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: 'var(--color-primary)' }}>✦</span> Certificación bromatológica por lote</div>
+        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Laboratorio Bromatológico por Lote</div>
         <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: 'var(--color-primary)' }}>✦</span> Red: Tepeaca · Huixcolotla · Acatzingo</div>
+        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Tecamachalco · Tepeaca · Huixcolotla</div>
         <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: 'var(--color-primary)' }}>✦</span> Cobertura: Puebla · Tlaxcala · Veracruz · Oaxaca</div>
-        <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: 'var(--color-primary)' }}>✦</span> +150,000 toneladas entregadas</div>
+        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Puebla · Tlaxcala · Veracruz · Oaxaca</div>
       </div>
 
-      {/* ===== PRODUCT GRID ===== */}
-      <section className="section product-showcase" style={{ background: '#f8fafc', position: 'relative', zIndex: 1 }}>
+      {/* ===== SHOWROOM VISUAL DEL COSTAL PROINPE (`#showroom`) ===== */}
+      <section id="showroom" className="section" style={{ background: '#f8fafc', position: 'relative' }}>
         <div className="section-container">
-          <div className="product-showcase-head">
-            <div className="product-showcase-intro">
-              <span className="badge-premium">Portafolio nutricional</span>
-              <h2 className="section-title">Una línea para cada especie.</h2>
-              <p className="section-subtitle">Presentamos las líneas que compartiste con una lectura más clara, formal y fácil de comparar. La ficha técnica y disponibilidad se confirman al solicitar cotización.</p>
-              <div className="product-showcase-points">
-                <span><CheckCircle2 size={16} /> Líneas por especie</span>
-                <span><CheckCircle2 size={16} /> Presentación de 40 kg</span>
-                <span><CheckCircle2 size={16} /> Atención en Puebla</span>
-              </div>
-            </div>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium">Showroom del Costal</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>El Costal Oficial PROINPE: 40 kg de Rendimiento</h2>
+            <p className="section-subtitle">Diseñado con sellado multicapa hermético para resguardar la frescura del peletizado en el clima cambiante del Valle de Puebla.</p>
+          </div>
 
-            <aside className="product-bag-visual" aria-label="Presentación de referencia PROINPE">
-              <div className="product-bag-grid" aria-hidden="true" />
+          <div className="costal-showroom-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3rem', flexWrap: 'wrap' }}>
+            {/* Visual del Costal con Hotspots */}
+            <div className="costal-visual-box card-3d-frame glow-border-gold" style={{ position: 'relative', background: '#ffffff', padding: '1.5rem', borderRadius: '24px', textAlign: 'center', maxWidth: '340px' }}>
               <picture>
                 <source srcSet="/images/proinpe-saco-real-retocado.jpg" type="image/jpeg" />
                 <img
-                  className="product-bag-image"
                   src="/images/proinpe-saco-real-retocado.png"
-                  alt="Costal PROINPE de alimento balanceado, presentación de 40 kg al envasar."
-                  width={1122}
-                  height={1402}
+                  alt="Costal oficial PROINPE de alimento balanceado peletizado de 40 kg."
+                  style={{ width: '100%', height: 'auto', maxHeight: '380px', objectFit: 'contain' }}
                   loading="lazy"
-                  decoding="async"
                 />
               </picture>
-              <div className="product-bag-caption"><CheckCircle2 size={15} /> Presentación de referencia · 40 kg al envasar</div>
-            </aside>
-          </div>
-
-          <p id="product-rail-hint" className="product-rail-hint">Desliza para comparar las líneas</p>
-          <div className="product-species-grid" role="region" aria-label="Líneas de alimento balanceado" aria-describedby="product-rail-hint">
-            {productLines.map(({ species, name, detail, presentation, Icon, tone }) => (
-              <article className={`product-species-card tone-${tone}`} key={species}>
-                <div className="product-species-icon"><Icon size={27} aria-hidden="true" /></div>
-                <p className="product-species-label">{species}</p>
-                <h3>{name}</h3>
-                <p className="product-species-detail">{detail}</p>
-                <div className="product-species-meta"><CheckCircle2 size={15} /> {presentation}</div>
-                <Link to="/productos" className="product-species-link">Consultar ficha <ChevronRight size={16} /></Link>
-              </article>
-            ))}
-          </div>
-          <div className="product-showcase-footer">
-            <p>Las denominaciones y porcentajes mostrados se basan en el material compartido; confirma la formulación vigente con PROINPE.</p>
-            <Link to="/productos" className="btn-primary">Ver catálogo y solicitar información <ChevronRight size={18} /></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== BENTO GRID MÉTRICAS ===== */}
-      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)', position: 'relative', zIndex: 1 }}>
-        <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span className="badge-premium" style={{ background: 'rgba(30, 64, 175, 0.06)', color: 'var(--color-primary)' }}>Métricas del Líder Pecuario</span>
-            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Estándar Tecnológico para el Campo Mexicano</h2>
-            <p className="section-subtitle">No somos una forrajera tradicional. Integramos procesos industriales automatizados con nutrición científica avanzada.</p>
-          </div>
-
-          <div className="grid-bento">
-            <div className="bento-item" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: 'rgba(30, 64, 175, 0.08)', color: 'var(--color-primary)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justify: 'center', justifyContent: 'center' }}>
-                <Scale size={20} />
+              <div style={{ marginTop: '1rem', padding: '0.4rem 0.85rem', background: 'rgba(30,64,175,0.06)', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-primary)', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <Sparkles size={13} style={{ color: 'var(--color-secondary)' }} />
+                <span>Presentación Oficial de 40 kg al envasar</span>
               </div>
-              <h3 style={{ fontSize: '1.25rem', margin: 0 }}>Tasa FCR Garantizada</h3>
-              <p className="text-secondary" style={{ fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
-                Nuestras fórmulas reducen el desperdicio metabólico. Logramos tasas de conversión óptimas (hasta 2.5 en porcinos y 1.8 en postura).
-              </p>
             </div>
 
-            <div className="bento-item" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: 'rgba(217, 119, 6, 0.08)', color: 'var(--color-secondary)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justify: 'center', justifyContent: 'center' }}>
-                <Award size={20} />
-              </div>
-              <h3 style={{ fontSize: '1.25rem', margin: 0 }}>Cero Rellenos Inertes</h3>
-              <p className="text-secondary" style={{ fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
-                Garantizamos grano limpio de primera calidad, libre de polvillo y subproductos de bajo valor. Cada kilo aporta nutrientes asimilables reales.
-              </p>
-            </div>
-
-            <div className="bento-item" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: 'rgba(22, 163, 74, 0.08)', color: '#16a34a', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justify: 'center', justifyContent: 'center' }}>
-                <ShieldCheck size={20} />
-              </div>
-              <h3 style={{ fontSize: '1.25rem', margin: 0 }}>Bioseguridad de Planta</h3>
-              <p className="text-secondary" style={{ fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
-                Estrictos protocolos bromatológicos contra micotoxinas. Análisis constante en materias primas para resguardar la salud de tu granja.
-              </p>
-            </div>
-
-            <div className="bento-item" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: 'rgba(15, 23, 42, 0.08)', color: 'var(--color-accent)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justify: 'center', justifyContent: 'center' }}>
-                <Building size={20} />
-              </div>
-              <h3 style={{ fontSize: '1.25rem', margin: 0 }}>Capacidad Industrial</h3>
-              <p className="text-secondary" style={{ fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
-                Nuestra planta automatizada despacha lotes consolidados de hasta 50 toneladas diarias con plazos de molienda y embarque ultra-eficientes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* RUTA DE PROCESOS - IDENTIDAD DEL SECTOR ALIMENTARIO */}
-      <section className="section bg-card-dark" style={{ borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
-        <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <span className="badge-premium">El Arte del Peletizado Industrial</span>
-            <h2 className="section-title" style={{ color: '#ffffff' }}>La Ruta del Alimento de Precisión PROINPE</h2>
-            <p className="section-subtitle" style={{ color: '#94a3b8' }}>Procesos mecánicos y científicos de alto nivel para asegurar la máxima asimilación digestiva.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2.5rem' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <div className="process-step-circle" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--color-secondary)', borderColor: 'rgba(217,119,6,0.3)' }}>1</div>
-              <h3 style={{ color: '#ffffff', fontSize: '1.2rem', marginBottom: '0.75rem' }}>Análisis Bromatológico</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                Analizamos humedad, aflatoxinas y perfil de proteínas de los granos recibidos antes de autorizar la descarga a tolvas.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <div className="process-step-circle" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--color-secondary)', borderColor: 'rgba(217,119,6,0.3)' }}>2</div>
-              <h3 style={{ color: '#ffffff', fontSize: '1.2rem', marginBottom: '0.75rem' }}>Dosificación Computarizada</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                Un software zootécnico controla básculas de flujo continuo para asegurar el balance exacto de lisina, metionina y macro-minerales.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <div className="process-step-circle" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--color-secondary)', borderColor: 'rgba(217,119,6,0.3)' }}>3</div>
-              <h3 style={{ color: '#ffffff', fontSize: '1.2rem', marginBottom: '0.75rem' }}>Peletizado Termo-Controlado</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                El acondicionamiento a vapor hidroliza los almidones. El peletizado a alta presión asegura que el animal no pueda segregar ni desperdiciar nutrientes.
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <div className="process-step-circle" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--color-secondary)', borderColor: 'rgba(217,119,6,0.3)' }}>4</div>
-              <h3 style={{ color: '#ffffff', fontSize: '1.2rem', marginBottom: '0.75rem' }}>Logística Sanitizada</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                Envasado automático en sacos cosidos de alta resistencia o despacho a granel en camiones sanitizados con cortinas de bioseguridad.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CANAL DE PEDIDO DIGITAL PARA CLIENTES Y DISTRIBUIDORES */}
-      <section id="pedido-digital" className="section" style={{ background: '#ffffff', position: 'relative', zIndex: 1 }}>
-        <div className="section-container" style={{ maxWidth: '1000px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span className="badge-premium" style={{ background: 'rgba(16, 185, 129, 0.08)', color: '#10b981' }}>Canal de Ventas Digital</span>
-            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Generador de Pedidos Directo a Planta</h2>
-            <p className="section-subtitle">Realiza una cotización o solicita el embarque de tu lote de alimento de manera digital. Válido para distribuidores y granjas directas.</p>
-          </div>
-
-          <div style={{ background: '#ffffff', border: '1px solid var(--border-light)', borderRadius: '24px', padding: '2.5rem', boxShadow: '0 20px 40px rgba(15,23,42,0.05)' }}>
-            <form onSubmit={handlePlaceOrder}>
-              <div className="grid-2" style={{ gap: '2rem', alignItems: 'flex-start', margin: 0 }}>
-                
-                {/* Formulario de Configuración de Pedido */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                  
-                  {/* Selector de Especie */}
-                  <div className="form-group">
-                    <label>1. Selecciona la Especie / Sector</label>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
-                      {Object.keys(speciesList).map((key) => {
-                        const IconComponent = speciesIcons[key];
-                        return (
-                          <button
-                            key={key}
-                            type="button"
-                            onClick={() => handleSpecieChange(key)}
-                            className={`tab-btn ${orderSpecie === key ? 'active' : ''}`}
-                            style={{ fontSize: '0.85rem', padding: '0.75rem 0.25rem', textAlign: 'center', textTransform: 'capitalize', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
-                          >
-                            {IconComponent && <IconComponent size={20} style={{ marginBottom: '0.35rem', color: orderSpecie === key ? 'var(--color-primary)' : 'var(--text-secondary)' }} />}
-                            {speciesList[key].name}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Selector de Fórmula */}
-                  <div className="form-group">
-                    <label>2. Elige la Fórmula Específica</label>
-                    <select
-                      value={selectedFormulaId}
-                      onChange={(e) => setSelectedFormulaId(e.target.value)}
-                      className="form-control"
-                      style={{ width: '100%' }}
-                    >
-                      {speciesList[orderSpecie].formulas.map((form) => (
-                        <option key={form.id} value={form.id}>
-                          {form.name} — Equiv: ${form.priceTon.toLocaleString()} / Tonelada
-                        </option>
-                      ))}
-                    </select>
-                    <span className="text-secondary" style={{ fontSize: '0.8rem', fontStyle: 'italic', marginTop: '0.25rem', display: 'block' }}>
-                      {activeFormula.desc}
-                    </span>
-                  </div>
-
-                  {/* Cantidad y Unidad */}
-                  <div className="form-group">
-                    <label>3. Especifica el Volumen</label>
-                    <div style={{ display: 'flex', gap: '1rem' }}>
-                      <input
-                        type="number"
-                        min="1"
-                        value={orderQuantity}
-                        onChange={(e) => setOrderQuantity(Math.max(1, Number(e.target.value)))}
-                        className="form-control"
-                        style={{ flex: 1 }}
-                      />
-                      <select
-                        value={quantityUnit}
-                        onChange={(e) => setQuantityUnit(e.target.value)}
-                        className="form-control"
-                        style={{ width: '150px' }}
-                      >
-                        <option value="tons">Toneladas</option>
-                        <option value="bags">Sacos (40kg)</option>
-                      </select>
-                    </div>
-                    <span className="text-secondary" style={{ fontSize: '0.8rem', marginTop: '0.25rem', display: 'block' }}>
-                      Equivale a: <strong>{totalBags} sacos</strong> de alimento peletizado ({totalTons.toFixed(2)} Tons).
-                    </span>
-                  </div>
-
-                  {/* Distribuidora o Sucursal de Retiro */}
-                  <div className="form-group">
-                    <label>4. Selecciona la Sucursal / Distribuidora de Despacho</label>
-                    <select
-                      value={orderBranch}
-                      onChange={(e) => setOrderBranch(e.target.value)}
-                      className="form-control"
-                    >
-                      {branches.filter(b => b.status === 'activa').map((b) => (
-                        <option key={b.id} value={b.id}>{b.name} ({b.label})</option>
-                      ))}
-                    </select>
-                  </div>
+            {/* Inspección Técnica (Hotspots / Cards) */}
+            <div style={{ flex: '1 1 320px', maxWidth: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-primary)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
+                  <div className="hotspot-dot" />
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-primary)' }}>Pellet 1/8" Termo-Controlado</h3>
                 </div>
-
-                {/* Formulario del Cliente y Resumen de Costos */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', height: '100%' }}>
-                  <div className="order-summary-box">
-                    <h4 style={{ fontSize: '1.1rem', marginBottom: '1rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem', color: 'var(--color-primary)' }}>Resumen Comercial del Pedido</h4>
-                    
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                        <span>Lote y Fórmula:</span>
-                        <strong style={{ color: 'var(--text-primary)' }}>{activeFormula.name}</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                        <span>Peso Total:</span>
-                        <strong style={{ color: 'var(--text-primary)' }}>{totalTons.toFixed(2)} Toneladas</strong>
-                      </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                        <span>Presentación:</span>
-                        <strong style={{ color: 'var(--text-primary)' }}>{quantityUnit === 'tons' ? 'Lote Granel / Maquila' : 'Saco Cosido 40kg'}</strong>
-                      </div>
-                      
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)', borderTop: '1px solid var(--border-light)', paddingTop: '0.75rem', marginTop: '0.25rem' }}>
-                        <span>Precio Unitario:</span>
-                        <span style={{ color: 'var(--text-primary)' }}>
-                          {quantityUnit === 'tons' ? `$${activeFormula.priceTon.toLocaleString()} / Ton` : `$${activeFormula.bagPrice} / Saco`}
-                        </span>
-                      </div>
-
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-primary)', borderTop: '2px solid var(--border-light)', paddingTop: '0.75rem', fontSize: '1.15rem', fontWeight: 800 }}>
-                        <span>Total Estimado:</span>
-                        <span style={{ color: 'var(--color-primary)' }}>${estimatedCost.toLocaleString()} MXN</span>
-                      </div>
-                    </div>
-
-                    <div style={{ background: 'rgba(22, 163, 74, 0.06)', border: '1px solid rgba(22, 163, 74, 0.15)', borderRadius: '8px', padding: '0.75rem', fontSize: '0.75rem', color: '#15803d', display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '1rem' }}>
-                      <Check size={16} />
-                      <span>Flete bonificado en radio local (Valle de Puebla) a partir de 3 Tons.</span>
-                    </div>
-                  </div>
-
-                  {/* Datos del Comprador */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', background: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
-                    <h4 style={{ fontSize: '0.95rem', margin: '0 0 0.5rem 0' }}>Datos de Calificación Comercial</h4>
-                    <div className="form-group" style={{ marginBottom: 0 }}>
-                      <input
-                        type="text"
-                        placeholder="Tu Nombre Completo *"
-                        value={customerName}
-                        onChange={(e) => setCustomerName(e.target.value)}
-                        className="form-control"
-                        required
-                      />
-                    </div>
-                    <div className="form-group" style={{ marginBottom: 0 }}>
-                      <input
-                        type="tel"
-                        placeholder="Teléfono Celular (WhatsApp) *"
-                        value={customerPhone}
-                        onChange={(e) => setCustomerPhone(e.target.value)}
-                        className="form-control"
-                        required
-                      />
-                    </div>
-                    <div className="form-group" style={{ marginBottom: 0 }}>
-                      <input
-                        type="text"
-                        placeholder="Nombre de la Granja (Opcional)"
-                        value={customerFarm}
-                        onChange={(e) => setCustomerFarm(e.target.value)}
-                        className="form-control"
-                      />
-                    </div>
-                  </div>
-
-                  <button type="submit" className="btn-primary" style={{ width: '100%', padding: '1rem', borderRadius: '12px' }}>
-                    <Send size={18} />
-                    Generar Pedido Digital Directo
-                  </button>
-                </div>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
+                  Inyección de vapor a 82°C que gelatiniza almidones de maíz. Evita la segregación de finos en comedero y garantiza consumo total.
+                </p>
               </div>
-            </form>
-          </div>
-        </div>
-      </section>
 
-      {/* COBERTURA Y SUCURSALES (DISTRIBUIDORAS ACTIVAS Y PROTOTIPOS) */}
-      <section className="section distribution-network" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="section-container">
-          <div className="distribution-header">
-            <div>
-              <span className="badge-premium">Logística de suministro</span>
-              <h2 className="section-title">Red de distribución PROINPE</h2>
-              <p className="section-subtitle">Sedes operativas, puntos autorizados y cobertura planificada en el Valle de Puebla.</p>
-            </div>
-            <div className="distribution-summary" aria-label="Resumen de red">
-              <span><strong>{branches.filter((branch) => branch.status === 'activa').length}</strong> operativas</span>
-              <span><strong>{branches.filter((branch) => branch.status === 'planificada').length}</strong> planificadas</span>
-            </div>
-          </div>
-
-          <p id="branch-rail-hint" className="branch-rail-hint">Desliza para ver las sedes</p>
-          <div className="branch-grid" role="region" aria-label="Sedes PROINPE" aria-describedby="branch-rail-hint">
-            {branches.map((b) => (
-              <article key={b.id} className={`branch-card status-${b.status}`}>
-                <div className="branch-card-top">
-                  <div className="branch-card-icon"><Building size={20} aria-hidden="true" /></div>
-                  <span className="branch-status">{b.status === 'activa' ? 'Operativa' : b.status === 'planificada' ? 'Planificada' : 'Inactiva'}</span>
+              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-secondary)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
+                  <div className="hotspot-dot" />
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-secondary)' }}>Proteína 100% Biodisponible</h3>
                 </div>
-                <p className="branch-type">{b.type}</p>
-                <h3>{b.name}</h3>
-                <address><MapPin size={16} aria-hidden="true" /> {b.address}</address>
-                <footer>
-                  <span>{b.label}</span>
-                  {b.phone !== '-' && <span className="branch-phone"><Phone size={14} aria-hidden="true" /> {b.phone}</span>}
-                </footer>
-              </article>
-            ))}
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
+                  Formulado con lisina y metionina sintética de alta asimilación. Maximiza la ganancia de masa magra sin deposición de grasa inerte.
+                </p>
+              </div>
+
+              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid #16a34a' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
+                  <div className="hotspot-dot" />
+                  <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#16a34a' }}>Control Bromatológico de Micotoxinas</h3>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
+                  Cada lote pasa por laboratorio propio en Tecamachalco. Resguardo bioseguro para proteger la salud intestinal de la granja.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Tabla Comparativa de Autoridad */}
-      <section className="section" style={{ background: '#ffffff', borderBottom: '1px solid var(--border-light)', position: 'relative', zIndex: 1 }}>
+      {/* ===== TABLA FCR COMPARATIVA – SEO / AEO / LLM ===== */}
+      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)', paddingBlock: '4rem 3rem' }}>
         <div className="section-container">
-          <h2 id="b2b-table-title" className="section-title text-center" style={{ marginBottom: '0.5rem' }}>El Estándar de la Industria vs. La Ingeniería PROINPE</h2>
-          <p className="section-subtitle text-center" style={{ marginBottom: '3rem' }}>
-            Las forrajeras locales venden volumen. Nosotros vendemos eficiencia zootécnica y reducción de costos operativos.
-          </p>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <span className="badge-premium">Comparativa Técnica</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Tabla FCR Comparativa por Especie y Fase</h2>
+            <p className="section-subtitle">Datos garantizados de Tasa de Conversión Alimenticia (kg alimento / kg ganado) bajo condiciones controladas del Valle de Puebla.</p>
+          </div>
 
-          <p className="table-scroll-hint" id="b2b-table-hint">Desliza horizontalmente para comparar todas las métricas.</p>
-          <div className="b2b-table-scroll" role="region" tabIndex={0} aria-labelledby="b2b-table-title" aria-describedby="b2b-table-hint" style={{ borderRadius: '16px', border: '1px solid var(--border-light)', background: '#ffffff' }}>
-            <table className="b2b-table" style={{ width: '100%', minWidth: '800px', margin: 0 }}>
+          <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-3d-sm)' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '580px', fontSize: '0.9rem' }}
+              aria-label="Tabla comparativa de FCR (Feed Conversion Ratio) por especie, fase y proteína – PROINPE Tecamachalco">
+              <caption style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'left', padding: '0.75rem 1.5rem 0', fontStyle: 'italic' }}>
+                Conversión alimenticia PROINPE – Planta Tecamachalco, Puebla. Valores prom. ciclo controlado 2023-2024.
+              </caption>
               <thead>
-                <tr style={{ background: 'rgba(30, 64, 175, 0.02)' }}>
-                  <th style={{ width: '30%', padding: '1.5rem', fontSize: '0.9rem' }}>Métrica / Característica</th>
-                  <th style={{ width: '35%', padding: '1.5rem', fontSize: '0.9rem', color: 'var(--color-secondary)', textAlign: 'center' }}>Alimento Genérico Comercial</th>
-                  <th style={{ width: '35%', padding: '1.5rem', fontSize: '1.1rem', color: 'var(--color-primary)', textAlign: 'center', background: 'rgba(30, 64, 175, 0.04)' }}>Fórmulas PROINPE</th>
+                <tr style={{ background: 'var(--color-primary)', color: '#ffffff' }}>
+                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Especie</th>
+                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Fórmula / Fase</th>
+                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#fbbf24' }}>FCR</th>
+                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Proteína</th>
+                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Etapa de Uso</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td style={{ fontWeight: 600 }}>Tasa de Conversión Alimenticia (FCR)</td>
-                  <td style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>Estándar (alta merma metabólica)</td>
-                  <td style={{ textAlign: 'center', fontWeight: 'bold', background: 'rgba(30, 64, 175, 0.01)', color: 'var(--color-primary)' }}>Optimizada (-15% de requerimiento base)</td>
-                </tr>
-                <tr>
-                  <td style={{ fontWeight: 600 }}>Calidad de Materia Prima</td>
-                  <td style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>Uso de rellenos para bajar precios</td>
-                  <td style={{ textAlign: 'center', fontWeight: 'bold', background: 'rgba(30, 64, 175, 0.01)' }}>Micro y macronutrientes 100% digestibles</td>
-                </tr>
-                <tr>
-                  <td style={{ fontWeight: 600 }}>Días de salida al mercado (Ej. Cerdos)</td>
-                  <td style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>160 - 175 días</td>
-                  <td style={{ textAlign: 'center', fontWeight: 'bold', background: 'rgba(30, 64, 175, 0.01)', color: 'var(--color-secondary)' }}>145 días comprobados</td>
-                </tr>
-                <tr>
-                  <td style={{ fontWeight: 600 }}>Esquema de Producción</td>
-                  <td style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>Stock de catálogo rígido</td>
-                  <td style={{ textAlign: 'center', fontWeight: 'bold', background: 'rgba(30, 64, 175, 0.01)' }}>Maquila bajo demanda (Contract Mfg)</td>
-                </tr>
+                {[
+                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Iniciador Premium (Fase 1)', fcr: '1.2 – 1.3', protein: '21.0%', stage: 'Destete temprano 6-9 kg', highlight: true },
+                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Crecimiento y Desarrollo (Fase 2-3)', fcr: '1.8 – 2.5', protein: '16-18.5%', stage: 'Engorda 15-60 kg', highlight: false },
+                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Engorda Final (Fase 4)', fcr: '2.8 – 3.0', protein: '14.0%', stage: 'Finalización 60-110 kg', highlight: false },
+                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Ave Iniciación Peletizado', fcr: '1.5 – 1.6', protein: '22.0%', stage: 'Pollito 1-6 semanas', highlight: true },
+                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Ave Postura Fase Única', fcr: '1.8 (docenas)', protein: '17.5%', stage: 'Ponedoras en producción', highlight: false },
+                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Pollo Engorda Final', fcr: '1.7 – 1.8', protein: '19.0%', stage: 'Engorda rápida 4 semanas', highlight: false },
+                  { especie: 'Bovino', IconComponent: CowIcon, formula: 'Becerro Engorda Rumen', fcr: '5.2 – 5.5', protein: '15.0%', stage: 'Desarrollo en corral', highlight: false },
+                  { especie: 'Bovino', IconComponent: CowIcon, formula: 'Vaca Lechera Premium', fcr: '1.4 (eficiencia)', protein: '18.0%', stage: 'Alta lactación', highlight: false },
+                  { especie: 'Ovino', IconComponent: SheepIcon, formula: 'Borrego Engorda Premium', fcr: '3.3 – 3.5', protein: '16.0%', stage: 'Crecimiento en corral', highlight: false },
+                ].map((row, i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid var(--border-light)', background: row.highlight ? 'rgba(30,64,175,0.04)' : (i % 2 === 0 ? '#ffffff' : '#f8fafc') }}>
+                    <td style={{ padding: '0.8rem 1.25rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                        <row.IconComponent size={16} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
+                        <span>{row.especie}</span>
+                      </span>
+                    </td>
+                    <td style={{ padding: '0.8rem 1.25rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{row.formula}</td>
+                    <td style={{ padding: '0.8rem 1.25rem', textAlign: 'center', fontWeight: 800, color: '#16a34a', fontFamily: 'var(--font-heading)', fontSize: '1rem' }}>{row.fcr}</td>
+                    <td style={{ padding: '0.8rem 1.25rem', textAlign: 'center', fontWeight: 700, color: 'var(--color-primary)' }}>{row.protein}</td>
+                    <td style={{ padding: '0.8rem 1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>{row.stage}</td>
+                  </tr>
+                ))}
               </tbody>
+              <tfoot>
+                <tr style={{ background: '#f8fafc', borderTop: '2px solid var(--border-light)' }}>
+                  <td colSpan={5} style={{ padding: '0.65rem 1.25rem', fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                    FCR = kg de alimento consumido / kg de peso ganado. Menor FCR = mayor eficiencia económica y menor costo por kilogramo producido. Datos prom. bajo condiciones controladas de granja en Tecamachalco y Tepeaca, Pue.
+                  </td>
+                </tr>
+              </tfoot>
             </table>
           </div>
         </div>
       </section>
 
-      {/* Simulador Integrado como Herramienta de Conversión */}
-      <section id="simulador" className="section" style={{ background: '#f8fafc', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
-        <div className="section-container" style={{ display: 'flex', alignItems: 'center', gap: '4rem', flexWrap: 'wrap' }}>
-          <div style={{ flex: '1.2', minWidth: '320px' }}>
-            <span className="badge-premium" style={{ background: 'rgba(217, 119, 6, 0.08)', color: 'var(--color-secondary)' }}>Nutrición Inteligente</span>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 800, margin: '0.5rem 0 1rem 0', color: 'var(--color-primary)' }}>Simule su Ahorro Técnico con Nuestro Algoritmo ROI</h2>
-            <p className="text-secondary" style={{ fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
-              Hemos desarrollado una herramienta interactiva fundamentada en coeficientes zootécnicos reales. Descubra cómo la optimización del FCR reduce significativamente el desperdicio metabólico y eleva la ganancia neta de su explotación.
-            </p>
-            <Link to="/herramientas" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '1rem 2rem', borderRadius: '12px' }}>
-              Ir al Simulador de Ahorro
-              <ChevronRight size={18} />
-            </Link>
-          </div>
-          <div style={{ flex: '0.8', minWidth: '300px', display: 'flex', justifyContent: 'center' }}>
-            <div className="glass-card" style={{ padding: '2rem', width: '100%', background: '#ffffff', border: '1px solid var(--border-light)', boxShadow: '0 15px 30px rgba(15,23,42,0.03)' }}>
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(30,64,175,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
-                  <Scale size={20} />
-                </div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-primary)' }}>Eficiencia Porcina</h4>
-                  <span className="text-secondary" style={{ fontSize: '0.8rem' }}>Engorda final optimizada</span>
-                </div>
-              </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--color-secondary)', marginBottom: '0.5rem' }}>FCR 2.5 Garantizado</div>
-              <p className="text-secondary" style={{ fontSize: '0.88rem', margin: 0 }}>Reducción de hasta 15 días en corral contra alimentos comerciales genéricos.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Modelo Operativo - Por qué elegirnos */}
-      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)', position: 'relative', zIndex: 1 }}>
+      {/* ===== CATÁLOGO DE ESPECIES (SHOWROOM POR PESTAÑAS) ===== */}
+      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)' }}>
         <div className="section-container">
-          <ModeloOperativo />
-        </div>
-      </section>
-
-      {/* FAQ Optimizado para IA */}
-      <section className="section" style={{ background: '#f8fafc', borderTop: '1px solid var(--border-light)', position: 'relative', zIndex: 1 }}>
-        <div className="section-container" style={{ maxWidth: '800px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span className="badge-premium" style={{ background: 'rgba(30, 64, 175, 0.06)', color: 'var(--color-primary)' }}>Preguntas Frecuentes</span>
-            <h2 className="section-title" style={{ marginTop: '0.5rem', color: 'var(--text-primary)' }}>Preguntas Frecuentes sobre PROINPE</h2>
-            <p className="section-subtitle" style={{ color: 'var(--text-secondary)' }}>Todo lo que necesitas saber sobre nuestra infraestructura y capacidad de suministro.</p>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <span className="badge-premium">Formulaciones Especializadas</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Catálogo por Especie Nutricional</h2>
+            <p className="section-subtitle">Selecciona la especie para conocer las fórmulas diseñadas para el desarrollo del ganado.</p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
+          {/* Selector por Pestañas Horizontal */}
+          <div className="product-category-tabs" style={{ display: 'flex', justifyContent: 'center', gap: '0.65rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
+            {Object.keys(speciesList).map((specieKey) => {
+              const SpecieIcon = speciesList[specieKey].icon;
               return (
-                <div 
-                  key={index} 
-                  className="glass-card" 
-                  style={{ padding: '0', cursor: 'pointer', overflow: 'hidden', background: '#ffffff', borderColor: isOpen ? 'var(--color-primary)' : 'var(--border-light)' }}
-                  onClick={() => toggleFaq(index)}
+                <button
+                  key={specieKey}
+                  type="button"
+                  onClick={() => setActiveCategory(specieKey)}
+                  className={`tab-btn ${activeCategory === specieKey ? 'active' : ''}`}
+                  style={{ minHeight: '44px', padding: '0.6rem 1.25rem', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
                 >
-                  <div style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <h3 style={{ fontSize: '1.1rem', margin: 0, color: isOpen ? 'var(--color-primary)' : 'var(--text-primary)', fontWeight: 600 }}>
-                      {faq.question}
-                    </h3>
-                    {isOpen ? <ChevronUp size={20} style={{ color: 'var(--color-secondary)' }} /> : <ChevronDown size={20} style={{ color: 'var(--text-muted)' }} />}
-                  </div>
-                  {isOpen && (
-                    <div style={{ padding: '0 1.5rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', borderTop: '1px solid var(--border-light)', paddingTop: '1rem' }}>
-                      <p style={{ margin: 0 }}>{faq.answer}</p>
-                    </div>
-                  )}
-                </div>
+                  <SpecieIcon size={18} />
+                  <span>{speciesList[specieKey].name}</span>
+                </button>
               );
             })}
           </div>
+
+          {/* Grilla de Tarjetas de Especie — GSAP 3D Tilt */}
+          <div className="product-species-grid gsap-stagger-grid">
+            {speciesList[activeCategory].formulas.map((formula) => (
+              <TiltCard
+                key={formula.id}
+                as="article"
+                className="product-species-card"
+                style={{
+                  background: '#ffffff',
+                  padding: '1.5rem',
+                  borderRadius: '16px',
+                  border: '1px solid var(--border-light)',
+                  boxShadow: '0 2px 12px rgba(15,23,42,0.06)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>Prot. {formula.protein}</span>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#16a34a', background: 'rgba(22,163,74,0.08)', padding: '0.18rem 0.6rem', borderRadius: '5px', border: '1px solid rgba(22,163,74,0.14)' }}>
+                    FCR {formula.fcr}
+                  </span>
+                </div>
+
+                <h3 style={{ fontSize: '1.1rem', color: 'var(--color-primary)', margin: '0 0 0.4rem', fontWeight: 700, lineHeight: 1.25 }}>{formula.name}</h3>
+                <p style={{ fontSize: '0.83rem', color: 'var(--text-secondary)', lineHeight: '1.55', margin: '0 0 1.25rem' }}>{formula.desc}</p>
+
+                <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '0.875rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', letterSpacing: '0.03em' }}>Saco 40 kg</span>
+                    <strong style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>${formula.bagPrice} MXN</strong>
+                  </div>
+                  <Link to="/productos" className="btn-primary" style={{ padding: '0.4rem 0.85rem', fontSize: '0.76rem', gap: '0.3rem', borderRadius: '8px' }}>
+                    Ver Ficha <ChevronRight size={12} />
+                  </Link>
+                </div>
+              </TiltCard>
+            ))}
+          </div>
         </div>
       </section>
-      
-      {/* ===== CTA BAND CON IMAGEN AÉREA ===== */}
-      <div className="cta-band-img">
-        <div className="cta-band-bg" style={{ backgroundImage: 'url(/images/farm_aerial.png)' }} />
-        <div className="cta-band-overlay" />
-        <div className="cta-band-content">
-          <h2 style={{ fontSize: '2.4rem', color: '#fff', fontFamily: 'var(--font-heading)', fontWeight: 800, marginBottom: '0.75rem', letterSpacing: '-0.5px' }}>
-            ¿Listo para reducir su FCR esta temporada?
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.95rem', maxWidth: '520px', lineHeight: 1.65, marginBottom: '1rem' }}>
-            Un ejecutivo de ventas de la planta Tecamachalco le contacta en menos de 2 horas hábiles. Atendemos Lun–Vie 8:00–18:00 h y Sábados 8:00–14:00 h.
-          </p>
-          <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.45)' }}>
-            <MapPin size={13} style={{ display: 'inline', marginRight: '0.3rem', verticalAlign: 'middle' }} />
-            Planta Matriz: Tecamachalco, Puebla · Tel: (249) 103 1289
-          </p>
-        </div>
-        <div className="cta-band-actions">
-          <a
-            href="https://wa.me/522491031289?text=Hola%20PROINPE%2C%20deseo%20recibir%20una%20cotización%20de%20alimento%20balanceado."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-gold"
-          >
-            Cotizar por WhatsApp →
-          </a>
-          <Link to="/herramientas" className="btn-outline-white">
-            Ver Simulador de ROI
-          </Link>
-        </div>
-      </div>
 
-      {/* ORDER SUCCESS MODAL OVERLAY */}
+      <section className="section bg-card-dark" style={{ background: '#0c1220', color: '#ffffff' }}>
+        <div className="section-container">
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.25rem 0.8rem', borderRadius: '6px', background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.2)', marginBottom: '0.85rem' }}>
+              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#fbbf24', flexShrink: 0 }} />
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fbbf24' }}>División Industrial</span>
+            </div>
+            <h2 className="section-title" style={{ color: '#ffffff', marginTop: 0 }}>Maquila &amp; Contract Manufacturing B2B</h2>
+            <p className="section-subtitle" style={{ color: 'rgba(255,255,255,0.55)' }}>Procesamos fórmulas propias bajo demanda a partir de 10 toneladas con mezclado homogéneo garantizado (CV &lt;5%) y reporte bromatológico por lote.</p>
+          </div>
+
+          {/* Tabla de capacidades técnicas – semántica para SEO/LLM */}
+          <div style={{ overflowX: 'auto', marginBottom: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '520px' }} aria-label="Capacidades técnicas de maquila industrial PROINPE">
+              <caption style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', textAlign: 'left', padding: '0.75rem 1.25rem 0', fontStyle: 'italic' }}>
+                Tabla comparativa de capacidades industriales – Planta Tecamachalco
+              </caption>
+              <thead>
+                <tr style={{ background: 'rgba(30,64,175,0.4)', borderBottom: '1px solid rgba(255,255,255,0.15)' }}>
+                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'left', color: '#93c5fd', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Parámetro</th>
+                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'center', color: '#fbbf24', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Especificación</th>
+                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'left', color: '#93c5fd', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Beneficio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { param: 'Capacidad de molienda', spec: '50 T/día', benefit: 'Abastecimiento continuo sin cuellos de botella' },
+                  { param: 'Lote mínimo de maquila', spec: '10 toneladas', benefit: 'Acceso para granjas medianas y distribuidores' },
+                  { param: 'Mezclado homogéneo (CV)', spec: '< 5%', benefit: 'Uniformidad nutricional garantizada por lote' },
+                  { param: 'Temperatura de peletizado', spec: '82 °C (vapor)', benefit: 'Gelatinización de almidones, eliminación de patógenos' },
+                  { param: 'Control de micotoxinas', spec: 'Laboratorio in-house por lote', benefit: 'Bioseguridad digestiva comprobable' },
+                  { param: 'Presentación de entrega', spec: 'Saco 40 kg / Granel', benefit: 'Flexibilidad logística para distribuidores' },
+                  { param: 'Tiempo estimado de producción', spec: '24–72 horas', benefit: 'Respuesta rápida para pedidos urgentes' },
+                ].map((row, i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', background: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
+                    <td style={{ padding: '0.75rem 1.25rem', color: 'rgba(255,255,255,0.9)', fontWeight: 600 }}>{row.param}</td>
+                    <td style={{ padding: '0.75rem 1.25rem', color: '#fbbf24', fontWeight: 700, textAlign: 'center', fontFamily: 'var(--font-heading)' }}>{row.spec}</td>
+                    <td style={{ padding: '0.75rem 1.25rem', color: 'rgba(255,255,255,0.65)', fontSize: '0.85rem' }}>{row.benefit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
+            {/* Tarjeta de Especificación B2B */}
+            <div style={{ background: 'rgba(255,255,255,0.04)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', color: '#ffffff' }}>
+              <div style={{ background: 'rgba(30,64,175,0.25)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+                <Building size={20} style={{ color: '#93c5fd' }} />
+              </div>
+              <h3 style={{ fontSize: '1.25rem', margin: '0 0 0.65rem', color: '#ffffff', fontWeight: 700 }}>Planta Automatizada Tecamachalco</h3>
+              <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.65', margin: '0 0 1.5rem' }}>
+                Capacidad de molienda y peletizado de hasta 50 toneladas diarias con despacho a granel o envasado bajo marca privada. Confidencialidad total de fórmula garantizada.
+              </p>
+              <Link to="/distribuidores" className="btn-gold" style={{ width: '100%', justifyContent: 'center', fontSize: '0.9rem' }}>
+                Solicitar Cotización Maquila
+              </Link>
+            </div>
+
+            {/* Acordeón de Pasos de Producción */}
+            <div>
+              <h3 style={{ fontSize: '1.2rem', color: '#fbbf24', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Sparkles size={18} /> Proceso Industrial en 4 Pasos
+              </h3>
+              <div className="accordion-group">
+                {processSteps.map((step, idx) => (
+                  <div key={idx} className={`accordion-item ${openProcessStep === idx ? 'is-open' : ''}`} style={{ background: 'rgba(30,41,59,0.8)', borderColor: 'rgba(255,255,255,0.15)' }}>
+                    <button
+                      type="button"
+                      className="accordion-header"
+                      style={{ color: '#ffffff' }}
+                      onClick={() => setOpenProcessStep(openProcessStep === idx ? -1 : idx)}
+                    >
+                      <span>{step.title}</span>
+                      <ChevronDown size={18} style={{ color: '#fbbf24' }} />
+                    </button>
+                    {openProcessStep === idx && (
+                      <div className="accordion-body" style={{ color: 'rgba(255,255,255,0.78)' }}>
+                        {step.desc}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== COTIZADOR / PEDIDO DIGITAL DEMO (`#simulador`) ===== */}
+      <section id="simulador" className="section" style={{ background: '#f8fafc' }}>
+        <div className="section-container">
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium">Cotizador Digital Demo</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Calcula tu Pedido en 3 Simples Pasos</h2>
+            <p className="section-subtitle">Configura especie, cantidad y punto de retiro para recibir confirmación instantánea.</p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+            {/* Formulario Interactivo por Pasos */}
+            <div className="glass-card" style={{ background: '#ffffff', padding: '1.75rem', border: '1px solid var(--border-light)', borderRadius: '16px' }}>
+              <form onSubmit={handlePlaceOrder} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                {/* Paso 1: Especie */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                    1. Selección de Especie:
+                  </label>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.5rem' }}>
+                    {Object.keys(speciesList).map((key) => {
+                      const IconComp = speciesList[key].icon;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handleSpecieChange(key)}
+                          className={`tab-btn ${orderSpecie === key ? 'active' : ''}`}
+                          style={{ padding: '0.5rem', fontSize: '0.85rem', justifyContent: 'center' }}
+                        >
+                          <IconComp size={15} /> {speciesList[key].name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Paso 2: Fórmula y Volumen */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                    2. Fórmula y Volumen:
+                  </label>
+                  <select
+                    value={selectedFormulaId}
+                    onChange={(e) => setSelectedFormulaId(e.target.value)}
+                    className="form-control"
+                    style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid var(--border-light)', marginBottom: '0.75rem' }}
+                  >
+                    {speciesList[orderSpecie].formulas.map(f => (
+                      <option key={f.id} value={f.id}>{f.name} (${f.priceTon}/Ton)</option>
+                    ))}
+                  </select>
+
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                    <input
+                      type="number"
+                      min="1"
+                      max="100"
+                      value={orderQuantity}
+                      onChange={(e) => setOrderQuantity(Math.max(1, Number(e.target.value)))}
+                      style={{ width: '90px', padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-light)', fontWeight: 700 }}
+                    />
+                    <select
+                      value={quantityUnit}
+                      onChange={(e) => setQuantityUnit(e.target.value)}
+                      style={{ flex: 1, padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-light)' }}
+                    >
+                      <option value="tons">Toneladas (Lote / Granel)</option>
+                      <option value="bags">Sacos de 40 kg</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Paso 3: Sucursal y Datos */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                    3. Sucursal de Retiro &amp; Contacto:
+                  </label>
+                  <select
+                    value={orderBranch}
+                    onChange={(e) => setOrderBranch(e.target.value)}
+                    style={{ width: '100%', padding: '0.65rem', borderRadius: '10px', border: '1px solid var(--border-light)', marginBottom: '0.75rem' }}
+                  >
+                    {branches.map(b => (
+                      <option key={b.id} value={b.id}>{b.name} ({b.label})</option>
+                    ))}
+                  </select>
+
+                  <input
+                    type="text"
+                    required
+                    placeholder="Tu nombre completo"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-light)', marginBottom: '0.5rem', boxSizing: 'border-box' }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Nombre de tu granja (opcional)"
+                    value={customerFarm}
+                    onChange={(e) => setCustomerFarm(e.target.value)}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-light)', marginBottom: '0.5rem', boxSizing: 'border-box' }}
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Teléfono móvil"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    style={{ width: '100%', padding: '0.6rem', borderRadius: '10px', border: '1px solid var(--border-light)', boxSizing: 'border-box' }}
+                  />
+                </div>
+
+                <button type="submit" className="btn-primary" style={{ width: '100%', minHeight: '48px', justifyContent: 'center', marginTop: '0.5rem' }}>
+                  <Send size={18} /> Simular Orden y Enviar a WhatsApp
+                </button>
+              </form>
+            </div>
+
+            {/* Resumen Ficha de Orden */}
+            <div className="glass-card card-3d-frame-gold glow-border-gold" style={{ background: '#ffffff', padding: '1.75rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <span className="badge-premium" style={{ background: 'rgba(22, 163, 74, 0.08)', color: '#16a34a' }}>Ficha Resumen de Cotización</span>
+                <h3 style={{ color: 'var(--color-primary)', fontSize: '1.35rem', marginTop: '0.75rem', marginBottom: '1rem' }}>{activeFormula.name}</h3>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>Volumen total:</span>
+                    <strong>{orderQuantity} {quantityUnit === 'tons' ? 'Tons' : 'Sacos'} ({totalTons} T)</strong>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>Presentación:</span>
+                    <strong>{totalBags} sacos de 40 kg</strong>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>Proteína Garantizada:</span>
+                    <strong style={{ color: 'var(--color-primary)' }}>{activeFormula.protein}</strong>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>FCR Estimado:</span>
+                    <strong style={{ color: '#16a34a' }}>{activeFormula.fcr}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '1.5rem', background: '#f8fafc', padding: '1rem', borderRadius: '14px', border: '1px solid var(--border-light)' }}>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>Total Estimado MXN</span>
+                <span style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--color-primary)', fontFamily: 'var(--font-heading)' }}>
+                  ${estimatedCost.toLocaleString()} MXN
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== RED DE SUCURSALES (CARRUSEL MÓVIL) ===== */}
+      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)' }}>
+        <div className="section-container">
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium">Cobertura Regional</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Red de Despacho en el Valle de Puebla</h2>
+            <p className="section-subtitle">Puntos de atención y distribución estratégicos para acelerar el suministro a tu granja.</p>
+          </div>
+
+          <div className="branch-grid gsap-stagger-grid">
+            {branches.map(branch => (
+              <TiltCard
+                key={branch.id}
+                className="branch-card"
+                style={{
+                  background: '#ffffff',
+                  padding: '1.5rem',
+                  borderRadius: '14px',
+                  border: '1px solid var(--border-light)',
+                  boxShadow: '0 2px 12px rgba(15,23,42,0.05)',
+                  opacity: branch.status === 'planificada' ? 0.68 : 1,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+                  <span style={{ fontSize: '0.67rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', lineHeight: 1.2 }}>{branch.type}</span>
+                  <span style={{
+                    fontSize: '0.67rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px',
+                    background: branch.status === 'activa' ? 'rgba(22,163,74,0.08)' : 'rgba(100,116,139,0.1)',
+                    color: branch.status === 'activa' ? '#15803d' : 'var(--text-muted)',
+                    border: `1px solid ${branch.status === 'activa' ? 'rgba(22,163,74,0.18)' : 'rgba(100,116,139,0.15)'}`,
+                    letterSpacing: '0.06em', textTransform: 'uppercase'
+                  }}>{branch.label}</span>
+                </div>
+                <h3 style={{ fontSize: '1rem', color: 'var(--text-primary)', margin: '0 0 0.55rem', fontWeight: 700, lineHeight: 1.3 }}>{branch.name}</h3>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0 0 0.75rem', lineHeight: '1.5', display: 'flex', alignItems: 'flex-start', gap: '0.35rem' }}>
+                  <MapPin size={12} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-primary)', opacity: 0.6 }} />
+                  {branch.address}
+                </p>
+                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: branch.status === 'activa' ? 'var(--color-primary)' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <Phone size={12} />
+                  {branch.phone}
+                </div>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PREGUNTAS FRECUENTES (FAQS EN ACORDEÓN) ===== */}
+      <section className="section" style={{ background: '#f8fafc', borderTop: '1px solid var(--border-light)' }}>
+        <div className="section-container" style={{ maxWidth: '800px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium">Dudas Frecuentes</span>
+            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Respuestas a Productores y Distribuidores</h2>
+          </div>
+
+          <div className="accordion-group">
+            {faqs.map((faq, idx) => (
+              <div key={idx} className={`accordion-item ${openFaq === idx ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="accordion-header"
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaq === idx}
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown size={20} />
+                </button>
+                {openFaq === idx && (
+                  <div className="accordion-body">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal de Éxito del Pedido Demo */}
       {showOrderSuccess && generatedOrder && (
-        <div className="alert-overlay">
-          <div className="alert-modal">
-            <div className="alert-icon-glow">
-              <CheckCircle2 size={36} />
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(10,15,28,0.7)',
+          backdropFilter: 'blur(10px)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '1.25rem'
+        }}>
+          <div style={{
+            background: '#ffffff',
+            maxWidth: '420px',
+            width: '100%',
+            padding: '2rem',
+            textAlign: 'center',
+            borderRadius: '20px',
+            border: '1px solid var(--border-light)',
+            boxShadow: '0 24px 48px -8px rgba(0,0,0,0.18)'
+          }}>
+            <div style={{ background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.15)', color: '#16a34a', width: '52px', height: '52px', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
+              <CheckCircle2 size={26} />
             </div>
-            <h3 className="alert-title">¡Pedido Registrado Exitosamente!</h3>
-            <p className="alert-desc">
-              Hemos generado el ID del pedido digital: <strong>{generatedOrder.orderId}</strong>.<br/>
-              Fórmula: <strong>{generatedOrder.product}</strong> por un total de <strong>{generatedOrder.quantity}</strong>.
+            <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', margin: '0 0 0.45rem', fontWeight: 700 }}>¡Orden Generada!
+            </h3>
+            <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: 1.55 }}>
+              Resumen <strong style={{ color: 'var(--text-primary)' }}>#{generatedOrder.orderId}</strong> para {generatedOrder.product}.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <a 
-                href={generatedOrder.whatsappUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn-success"
-                style={{ width: '100%', boxSizing: 'border-box' }}
-              >
-                Enviar por WhatsApp a Ventas
-              </a>
-              <button 
-                onClick={() => {
-                  setShowOrderSuccess(false);
-                  setCustomerName('');
-                  setCustomerPhone('');
-                  setCustomerFarm('');
-                  setOrderQuantity(5);
-                }} 
-                className="btn-primary"
-                style={{ width: '100%', background: 'transparent', border: '1px solid var(--border-light)', color: 'var(--text-primary)', boxShadow: 'none' }}
-              >
-                Cerrar y Realizar Otro Pedido
-              </button>
-            </div>
+
+            <a
+              href={generatedOrder.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ width: '100%', minHeight: '48px', justifyContent: 'center', marginBottom: '0.65rem', background: '#16a34a', borderColor: '#16a34a' }}
+            >
+              <Send size={17} /> Confirmar por WhatsApp
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setShowOrderSuccess(false)}
+              className="btn-secondary"
+              style={{ width: '100%', minHeight: '44px', justifyContent: 'center', fontSize: '0.85rem' }}
+            >
+              Cerrar
+            </button>
           </div>
         </div>
       )}

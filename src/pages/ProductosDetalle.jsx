@@ -84,9 +84,9 @@ function ProductosDetalle() {
 
       {/* Grid de Productos Técnicos */}
       <section className="section-container">
-        <div className="product-detail-list" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        <div className="product-detail-list gsap-stagger-grid" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {DETAILED_PRODUCTS[activeCategory].map((prod, idx) => (
-            <div key={idx} className={`glass-card product-detail-card ${expandedProduct === idx ? 'is-expanded' : ''}`} style={{ borderLeft: '5px solid var(--color-primary)', background: '#ffffff' }}>
+            <div key={idx} className={`glass-card card-3d-frame product-detail-card ${expandedProduct === idx ? 'is-expanded glow-border-gold' : ''}`} style={{ borderLeft: '5px solid var(--color-primary)', background: '#ffffff' }}>
               <div className="product-detail-header" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '1rem' }}>
                 <div>
                   <h3 className="product-detail-title" style={{ color: 'var(--color-primary)', fontSize: '1.5rem', margin: 0 }}>{prod.name}</h3>

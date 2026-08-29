@@ -105,7 +105,7 @@ function DashboardProductor() {
         </div>
 
         {/* Results Panel */}
-        <div className="glass-card tools-results-panel">
+        <div className="glass-card card-3d-frame-gold glow-border-gold tools-results-panel">
           <div>
             <span className="badge-premium" style={{ background: 'rgba(22, 163, 74, 0.08)', color: '#16a34a', border: '1px solid rgba(22, 163, 74, 0.15)' }}>
               Resultados Estimados al Mes
@@ -129,7 +129,7 @@ function DashboardProductor() {
             </div>
           </div>
 
-          <div className="tools-net-result">
+          <div className="tools-net-result glow-border-gold">
             <div>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', fontWeight: 600, color: '#16a34a' }}>
                 <TrendingUp size={16} /> Ganancia Financiera Neta (FCR)

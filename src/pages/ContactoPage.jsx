@@ -38,7 +38,7 @@ function ContactoPage() {
       {/* Formulario y Sedes */}
       <section className="section-container grid-2">
         {/* Formulario de Contacto */}
-        <div className="glass-card" style={{ background: '#ffffff' }}>
+        <div className="glass-card card-3d-frame" style={{ background: '#ffffff' }}>
           {!submitted ? (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <h3 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>Enviar Mensaje</h3>
