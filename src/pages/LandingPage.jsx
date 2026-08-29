@@ -346,15 +346,29 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* ===== TRUST BAR ===== */}
-      <div className="trust-bar" style={{ background: '#0a0f1e', borderTop: '1px solid rgba(255,255,255,0.07)', padding: '0.75rem 0' }}>
-        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Fundada Tecamachalco, 2008</div>
-        <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Laboratorio Bromatológico por Lote</div>
-        <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Tecamachalco · Tepeaca · Huixcolotla</div>
-        <div className="trust-divider" />
-        <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.5rem', lineHeight: 1 }}>●</span> Puebla · Tlaxcala · Veracruz · Oaxaca</div>
+      {/* ===== TRUST BAR — Marquee Infinito ===== */}
+      <div className="trust-bar" aria-label="Datos de confianza PROINPE">
+        {/* Track duplicado para loop seamless */}
+        {[0, 1].map((copy) => (
+          <div key={copy} className="trust-bar-track" aria-hidden={copy === 1}>
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Fundada en Tecamachalco, 2008</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Laboratorio Bromatológico por Lote</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Tecamachalco · Tepeaca · Huixcolotla</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Puebla · Tlaxcala · Veracruz · Oaxaca</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> FCR validado &lt; 1.8 en porcino</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> 15+ años de trayectoria agroindustrial</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Entrega en &lt; 48h en la región</div>
+            <div className="trust-divider" />
+            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Peletizado Termo-Controlado 82°C</div>
+            <div className="trust-divider" />
+          </div>
+        ))}
       </div>
 
       {/* ===== SHOWROOM VISUAL DEL COSTAL PROINPE (`#showroom`) ===== */}

@@ -14,13 +14,13 @@
     padding-block: 2.25rem !important;
   }
 
-  /* Maximize usable horizontal width - 0.65rem padding = ~96% viewport usage */
+  /* Maximize usable horizontal width */
   .landing-page .section-container {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
-    padding-inline: 0.65rem !important;
+    padding-inline: 0.75rem !important;
   }
 
   /* Hero Section Mobile */
@@ -61,7 +61,7 @@
     box-sizing: border-box;
   }
 
-  /* Hero Stats Bar: 2x2 grid compact on mobile with reduced padding */
+  /* Hero Stats Bar: 2x2 grid compact */
   .landing-page .hero-stats-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -83,35 +83,9 @@
     font-size: 1.4rem !important;
   }
 
-  /* Trust bar: ultra-smooth horizontal touch swipe */
-  .trust-bar {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-inline: contain;
-    gap: 1.25rem !important;
-    padding: 0.65rem 0.85rem !important;
-    justify-content: flex-start !important;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .trust-bar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .trust-item {
-    flex-shrink: 0;
-    white-space: nowrap;
-    scroll-snap-align: start;
-    font-size: 0.72rem;
-  }
-
-  .trust-divider {
-    display: none !important;
+  /* Trust bar: infinite marquee — CSS animation handles it, no swipe needed */
+  .trust-bar-track {
+    animation-duration: 28s; /* Slightly slower on mobile for readability */
   }
 
   /* Section titles responsive */
@@ -134,23 +108,25 @@
   }
 
   .costal-visual-box {
-    max-width: 260px !important;
+    max-width: 240px !important;
     margin: 0 auto;
-    padding: 1rem !important;
+    padding: 0.85rem !important;
     border-radius: 16px !important;
   }
 
   .costal-visual-box img {
-    max-height: 260px !important;
+    max-height: 230px !important;
   }
 
-  /* Inspección Técnica Cards: Convert to Touch Carousel on Mobile */
+  /* Inspección Técnica Cards: Touch Carousel on Mobile */
   .costal-inspection-cards {
     display: flex !important;
     flex-direction: row !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    flex: none !important;       /* prevent flex-grow from expanding beyond viewport */
+    height: auto !important;
     gap: 0.75rem !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
@@ -168,12 +144,12 @@
   }
 
   .costal-inspection-cards > div {
-    flex: 0 0 86% !important;
-    max-width: 320px !important;
-    min-width: 240px !important;
+    flex: 0 0 84% !important;
+    max-width: 300px !important;
+    min-width: 230px !important;
     scroll-snap-align: center !important;
     box-sizing: border-box !important;
-    padding: 1rem !important;
+    padding: 0.85rem !important;
     border-radius: 14px !important;
   }
 
@@ -205,12 +181,12 @@
 
   .landing-page .product-species-card,
   .landing-page .branch-card {
-    flex: 0 0 86% !important;
-    max-width: 320px !important;
-    min-width: 250px !important;
+    flex: 0 0 84% !important;
+    max-width: 300px !important;
+    min-width: 240px !important;
     scroll-snap-align: center !important;
     box-sizing: border-box !important;
-    padding: 1.1rem !important;
+    padding: 1rem !important;
     border-radius: 14px !important;
   }
 
@@ -253,15 +229,41 @@
     padding-inline: 0.65rem !important;
   }
 
-  /* Simulador cotizador card padding on mobile */
-  #simulador .glass-card {
-    padding: 1.1rem !important;
-    border-radius: 14px !important;
+  /* ===== SIMULADOR COTIZADOR — Fix overflow horizontal ===== */
+  /* minmax(0,1fr) en vez de minmax(300px,1fr) previene overflow en móvil */
+  #simulador .section-container > div[style*="display: grid"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
 
-  #simulador .section-container > div[style*="display: grid"] {
-    grid-template-columns: 1fr !important;
-    gap: 1.25rem !important;
+  #simulador .glass-card {
+    padding: 1rem !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* Fix inputs & selects inside cotizador */
+  #simulador input,
+  #simulador select {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fila cantidad + unidad: columna en móvil */
+  #simulador div[style*="display: flex"][style*="gap: 0.5rem"][style*="align-items: center"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  #simulador input[type="number"] {
+    width: 100% !important;
   }
 
   /* Modal centering on mobile */
