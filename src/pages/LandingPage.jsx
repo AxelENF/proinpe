@@ -9,7 +9,9 @@ import {
 } from 'lucide-react';
 import { PigIcon, ChickenIcon, CowIcon, SheepIcon } from '../components/AnimalIcons';
 import TiltCard from '../components/TiltCard';
+import { useGsapAnimations } from '../hooks/useGsapAnimations';
 import '../landing-mobile.css';
+
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,6 +20,9 @@ function LandingPage() {
   const [openFaq, setOpenFaq] = useState(null);
   const [openProcessStep, setOpenProcessStep] = useState(0);
   const [activeCategory, setActiveCategory] = useState('cerdos');
+
+  // Activar todas las animaciones GSAP de scroll (reveal, stagger, float, counter, tabla FCR)
+  useGsapAnimations();
   
   // State for the Digital Ordering Channel Configurator (Showroom Demo)
   const [orderSpecie, setOrderSpecie] = useState('cerdos');
@@ -382,7 +387,7 @@ function LandingPage() {
 
           <div className="costal-showroom-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3rem', flexWrap: 'wrap' }}>
             {/* Visual del Costal con Hotspots */}
-            <div className="costal-visual-box card-3d-frame glow-border-gold" style={{ position: 'relative', background: '#ffffff', padding: '1.5rem', borderRadius: '24px', textAlign: 'center', maxWidth: '340px' }}>
+            <TiltCard className="costal-visual-box glow-border-gold gsap-float" style={{ position: 'relative', background: '#ffffff', padding: '1.5rem', borderRadius: '24px', textAlign: 'center', maxWidth: '340px' }}>
               <picture>
                 <source srcSet="/images/proinpe-saco-real-retocado.jpg" type="image/jpeg" />
                 <img
@@ -396,11 +401,11 @@ function LandingPage() {
                 <Sparkles size={13} style={{ color: 'var(--color-secondary)' }} />
                 <span>Presentación Oficial de 40 kg al envasar</span>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Inspección Técnica (Hotspots / Cards - Carrusel Swipe en Móvil) */}
-            <div className="costal-inspection-cards" style={{ flex: '1 1 320px', maxWidth: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-primary)' }}>
+            <div className="costal-inspection-cards gsap-stagger-grid" style={{ flex: '1 1 320px', maxWidth: '520px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <TiltCard className="glass-card" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-primary)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
                   <div className="hotspot-dot" />
                   <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-primary)' }}>Pellet 1/8" Termo-Controlado</h3>
@@ -408,9 +413,9 @@ function LandingPage() {
                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
                   Inyección de vapor a 82°C que gelatiniza almidones de maíz. Evita la segregación de finos en comedero y garantiza consumo total.
                 </p>
-              </div>
+              </TiltCard>
 
-              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-secondary)' }}>
+              <TiltCard className="glass-card" style={{ padding: '1.25rem', borderLeft: '4px solid var(--color-secondary)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
                   <div className="hotspot-dot" />
                   <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--color-secondary)' }}>Proteína 100% Biodisponible</h3>
@@ -418,9 +423,9 @@ function LandingPage() {
                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
                   Formulado con lisina y metionina sintética de alta asimilación. Maximiza la ganancia de masa magra sin deposición de grasa inerte.
                 </p>
-              </div>
+              </TiltCard>
 
-              <div className="glass-card card-3d-frame" style={{ padding: '1.25rem', borderLeft: '4px solid #16a34a' }}>
+              <TiltCard className="glass-card" style={{ padding: '1.25rem', borderLeft: '4px solid #16a34a' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
                   <div className="hotspot-dot" />
                   <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#16a34a' }}>Control Bromatológico de Micotoxinas</h3>
@@ -428,7 +433,7 @@ function LandingPage() {
                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
                   Cada lote pasa por laboratorio propio en Tecamachalco. Resguardo bioseguro para proteger la salud intestinal de la granja.
                 </p>
-              </div>
+              </TiltCard>
             </div>
           </div>
         </div>
@@ -437,14 +442,14 @@ function LandingPage() {
       {/* ===== TABLA FCR COMPARATIVA – SEO / AEO / LLM ===== */}
       <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)', paddingBlock: '4rem 3rem' }}>
         <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <span className="badge-premium">Comparativa Técnica</span>
+          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <span className="badge-premium gsap-badge">Comparativa Técnica</span>
             <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Tabla FCR Comparativa por Especie y Fase</h2>
             <p className="section-subtitle">Datos garantizados de Tasa de Conversión Alimenticia (kg alimento / kg ganado) bajo condiciones controladas del Valle de Puebla.</p>
           </div>
 
-          <div style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-3d-sm)' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '580px', fontSize: '0.9rem' }}
+          <div className="gsap-reveal" style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-3d-sm)' }}>
+            <table className="fcr-table-reveal" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '580px', fontSize: '0.9rem' }}
               aria-label="Tabla comparativa de FCR (Feed Conversion Ratio) por especie, fase y proteína – PROINPE Tecamachalco">
               <caption style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'left', padding: '0.75rem 1.5rem 0', fontStyle: 'italic' }}>
                 Conversión alimenticia PROINPE – Planta Tecamachalco, Puebla. Valores prom. ciclo controlado 2023-2024.
@@ -566,7 +571,7 @@ function LandingPage() {
 
       <section className="section bg-card-dark" style={{ background: '#0c1220', color: '#ffffff' }}>
         <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.25rem 0.8rem', borderRadius: '6px', background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.2)', marginBottom: '0.85rem' }}>
               <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#fbbf24', flexShrink: 0 }} />
               <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fbbf24' }}>División Industrial</span>
@@ -608,9 +613,9 @@ function LandingPage() {
             </table>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
+          <div className="gsap-stagger-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
             {/* Tarjeta de Especificación B2B */}
-            <div style={{ background: 'rgba(255,255,255,0.04)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', color: '#ffffff' }}>
+            <TiltCard style={{ background: 'rgba(255,255,255,0.04)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', color: '#ffffff' }}>
               <div style={{ background: 'rgba(30,64,175,0.25)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
                 <Building size={20} style={{ color: '#93c5fd' }} />
               </div>
@@ -621,7 +626,7 @@ function LandingPage() {
               <Link to="/distribuidores" className="btn-gold" style={{ width: '100%', justifyContent: 'center', fontSize: '0.9rem' }}>
                 Solicitar Cotización Maquila
               </Link>
-            </div>
+            </TiltCard>
 
             {/* Acordeón de Pasos de Producción */}
             <div>
@@ -656,8 +661,8 @@ function LandingPage() {
       {/* ===== COTIZADOR / PEDIDO DIGITAL DEMO (`#simulador`) ===== */}
       <section id="simulador" className="section" style={{ background: '#f8fafc' }}>
         <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span className="badge-premium">Cotizador Digital Demo</span>
+          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium gsap-badge">Cotizador Digital Demo</span>
             <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Calcula tu Pedido en 3 Simples Pasos</h2>
             <p className="section-subtitle">Configura especie, cantidad y punto de retiro para recibir confirmación instantánea.</p>
           </div>
@@ -859,12 +864,12 @@ function LandingPage() {
       {/* ===== PREGUNTAS FRECUENTES (FAQS EN ACORDEÓN) ===== */}
       <section className="section" style={{ background: '#f8fafc', borderTop: '1px solid var(--border-light)' }}>
         <div className="section-container" style={{ maxWidth: '800px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span className="badge-premium">Dudas Frecuentes</span>
+          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span className="badge-premium gsap-badge">Dudas Frecuentes</span>
             <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Respuestas a Productores y Distribuidores</h2>
           </div>
 
-          <div className="accordion-group">
+          <div className="accordion-group gsap-stagger-grid">
             {faqs.map((faq, idx) => (
               <div key={idx} className={`accordion-item ${openFaq === idx ? 'is-open' : ''}`}>
                 <button
