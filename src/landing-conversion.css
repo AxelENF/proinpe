@@ -220,6 +220,84 @@
   line-height: 1.5;
 }
 
+.conversion-evidence-impact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr) auto;
+  gap: clamp(1.4rem, 3vw, 3.2rem);
+  align-items: center;
+  width: min(1180px, 100%);
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  padding: clamp(1.5rem, 3vw, 2.3rem);
+  border: 1px solid rgba(10, 33, 79, 0.12);
+  border-left: 3px solid #f6b700;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 32px rgba(8, 31, 81, 0.07);
+}
+
+.conversion-evidence-impact-copy > span {
+  color: #1747b5;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.conversion-evidence-impact h3 {
+  max-width: 22ch;
+  margin: 0.52rem 0 0;
+  color: #0a214f;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.conversion-evidence-impact ul {
+  display: grid;
+  gap: 0.72rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversion-evidence-impact li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  color: #3e4f70;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.conversion-evidence-impact li strong {
+  color: #e4a411;
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+}
+
+.conversion-evidence-impact-link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.72rem 0.95rem;
+  border-radius: 999px;
+  background: #0b3a8f;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.conversion-evidence-impact-link:hover,
+.conversion-evidence-impact-link:focus-visible {
+  background: #164db1;
+  transform: translateY(-2px);
+}
+
 .landing-page .costal-visual-box {
   overflow: hidden;
   border: 1px solid rgba(246, 183, 0, 0.4) !important;
@@ -341,6 +419,18 @@
     font-size: 0.8rem;
     line-height: 1.45;
   }
+
+  .conversion-evidence-impact {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin: 0 1.25rem;
+    width: auto;
+    padding: 1.35rem;
+  }
+
+  .conversion-evidence-impact h3 { max-width: 20ch; }
+
+  .conversion-evidence-impact-link { justify-self: start; }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {

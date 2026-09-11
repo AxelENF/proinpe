@@ -1,3 +1,5 @@
+import { ArrowUpRight } from 'lucide-react';
+
 const evidenceItems = [
   {
     image: '/images/proinpe-porcino-documentary.png',
@@ -44,6 +46,21 @@ export function ConversionEvidence() {
           </article>
         ))}
       </div>
+
+      <aside className="conversion-evidence-impact" aria-label="Razones para elegir PROINPE">
+        <div className="conversion-evidence-impact-copy">
+          <span>Una decisión que se nota</span>
+          <h3>El alimento correcto no llena inventario; acompaña decisiones productivas.</h3>
+        </div>
+        <ul>
+          <li><strong>01</strong><span>Fórmulas por especie y etapa</span></li>
+          <li><strong>02</strong><span>Costal reconocible de 40 kg</span></li>
+          <li><strong>03</strong><span>Atención desde el Valle de Puebla</span></li>
+        </ul>
+        <a href="#showroom" className="conversion-evidence-impact-link">
+          Conocer el producto <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </aside>
     </section>
   );
 }

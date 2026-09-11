@@ -173,7 +173,7 @@
 }
 
 .proinpe-experience__primary-action:hover { background: #f0b317; }
-.proinpe-experience__secondary-action:hover { background: rgba(255, 255, 255, 0.2); }
+.proinpe-experience__secondary-action:hover { background: rgba(255, 255, 255, 0.13); }
 
 .proinpe-experience__lower {
   width: min(100%, 1120px);
@@ -303,7 +303,7 @@
 
 .proinpe-experience__rail-actions button:hover,
 .proinpe-experience__rail-actions button:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
+  background: transparent;
   color: #ffe084;
   outline: none;
 }

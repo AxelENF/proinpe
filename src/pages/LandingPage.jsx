@@ -228,6 +228,15 @@ function LandingPage() {
       },
     });
 
+    gsap.from('.conversion-evidence-impact', {
+      opacity: 0,
+      y: 28,
+      duration: 0.72,
+      ease: 'power3.out',
+      immediateRender: false,
+      scrollTrigger: { trigger: '.conversion-evidence-impact', start: 'top 88%', toggleActions: 'play none none none', once: true },
+    });
+
     return undefined;
   }, { scope: landingRef });
 

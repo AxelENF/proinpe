@@ -202,7 +202,7 @@ test('closes the homepage with one image-led contact decision instead of another
   assert.match(styles, /@media\s*\(max-width:\s*640px\)/);
 });
 
-test('expands the documentary image system and keeps the header blur local to its surfaces', () => {
+test('expands the documentary image system without adding a full-width header aura', () => {
   const hero = source('src/components/ProinpeExperienceHero.jsx');
   const evidence = source('src/components/ConversionEvidence.jsx');
   const headerStyles = source('src/components/proinpe-editorial-header.css');
@@ -211,7 +211,22 @@ test('expands the documentary image system and keeps the header blur local to it
   assert.match(evidence, /proinpe-porcino-documentary\.png/);
   assert.match(evidence, /proinpe-avicola-documentary\.png/);
   assert.match(evidence, /proinpe-control-calidad\.png/);
-  assert.match(headerStyles, /\.navbar__shell::before/);
-  assert.match(headerStyles, /\.navbar__b2b-cta::before/);
+  assert.match(headerStyles, /\.navbar__shell\s*\{/);
+  assert.match(headerStyles, /\.navbar__b2b-cta\s*\{/);
+  assert.match(headerStyles, /\.navbar\.navbar--editorial\s*\{[\s\S]*?backdrop-filter:\s*none/);
+  assert.doesNotMatch(headerStyles, /(^|\n)filter:\s*blur\(/);
   assert.doesNotMatch(headerStyles, /\.navbar\.navbar--editorial::before/);
+});
+
+test('keeps the header atmosphere inside its capsules and gives the evidence rail a concise impact message', () => {
+  const evidence = source('src/components/ConversionEvidence.jsx');
+  const landing = source('src/pages/LandingPage.jsx');
+  const headerStyles = source('src/components/proinpe-editorial-header.css');
+
+  assert.match(evidence, /conversion-evidence-impact/);
+  assert.match(evidence, /El alimento correcto no llena inventario; acompaña decisiones productivas\./);
+  assert.match(landing, /conversion-evidence-impact/);
+  assert.match(landing, /scrollTrigger:\s*\{\s*trigger: '\.conversion-evidence-impact'/);
+  assert.doesNotMatch(headerStyles, /\.navbar__shell::before|\.navbar__b2b-cta::before/);
+  assert.match(headerStyles, /backdrop-filter: blur\(16px\)/);
 });
