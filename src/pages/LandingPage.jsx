@@ -5,11 +5,15 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   CheckCircle2, ChevronDown, ChevronRight,
-  MapPin, Phone, Building, Send, Sparkles
+  Sparkles
 } from 'lucide-react';
 import { PigIcon, ChickenIcon, CowIcon, SheepIcon } from '../components/AnimalIcons';
+import FcrSpeciesScorecard from '../components/FcrSpeciesScorecard';
+import PlantToFarm from '../components/PlantToFarm';
 import TiltCard from '../components/TiltCard';
-import { useGsapAnimations } from '../hooks/useGsapAnimations';
+import { ConversionEvidence } from '../components/ConversionEvidence';
+import ProinpeExperienceHero from '../components/ProinpeExperienceHero';
+import ProinpeUtilityTicker from '../components/ProinpeUtilityTicker';
 import '../landing-mobile.css';
 
 
@@ -18,12 +22,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 function LandingPage() {
   const landingRef = useRef(null);
   const [openFaq, setOpenFaq] = useState(null);
-  const [openProcessStep, setOpenProcessStep] = useState(0);
   const [activeCategory, setActiveCategory] = useState('cerdos');
 
-  // Activar todas las animaciones GSAP de scroll (reveal, stagger, float, counter, tabla FCR)
-  useGsapAnimations();
-  
   // State for the Digital Ordering Channel Configurator (Showroom Demo)
   const [orderSpecie, setOrderSpecie] = useState('cerdos');
   const [selectedFormulaId, setSelectedFormulaId] = useState('pig-ini');
@@ -175,13 +175,6 @@ function LandingPage() {
     { id: 'tehuacan', name: 'Distribuidora Tehuacán', type: 'Punto de Venta Autorizado', address: 'Zona Industrial Tehuacán, Pue.', phone: 'En habilitación', status: 'planificada', label: 'Prototipo' }
   ];
 
-  const processSteps = [
-    { title: '1. Selección Bromatológica de Grano', desc: 'Análisis de laboratorio en recepción para certificar humedad <12%, libre de micotoxinas y peso específico ideal.' },
-    { title: '2. Molienda y Micro-Inyección Nutricional', desc: 'Dosificación automatizada por lote con lisina, metionina y núcleo vitamínico homogéneo (CV <5%).' },
-    { title: '3. Peletizado Termo-Controlado', desc: 'Inyección de vapor a 82°C para gelatinizar almidones de maíz y compactar sin generar polvo sobrante.' },
-    { title: '4. Envasado Controlado & Despacho Directo', desc: 'Sacos sellados de 40 kg al envasar o despachos a granel con salida inmediata a Tecamachalco, Tepeaca y el Valle.' }
-  ];
-
   const faqs = [
     { 
       question: '¿Cómo funciona el pedido digital directo y la maquila?', 
@@ -220,17 +213,19 @@ function LandingPage() {
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTimeline
-      .from('.hero-cinematic-content', { autoAlpha: 0, y: 30, duration: 0.8 })
-      .from('.trust-item', { autoAlpha: 0, y: 12, duration: 0.35, stagger: 0.05 }, '-=0.3');
-
-    gsap.from('.product-species-card', {
-      autoAlpha: 0,
-      y: 20,
-      duration: 0.5,
-      stagger: 0.08,
-      scrollTrigger: { trigger: '.product-species-grid', start: 'top 85%', toggleActions: 'play none none none', once: true }
+    gsap.from('.conversion-evidence-card', {
+      opacity: 0,
+      y: 22,
+      duration: 0.58,
+      stagger: 0.09,
+      ease: 'power3.out',
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: '.conversion-evidence-rail',
+        start: 'top 86%',
+        toggleActions: 'play none none none',
+        once: true,
+      },
     });
 
     return undefined;
@@ -243,138 +238,18 @@ function LandingPage() {
 
   const handlePlaceOrder = (e) => {
     e.preventDefault();
-    if (!customerName || !customerPhone) {
-      alert('Por favor, ingresa tu nombre y número de contacto.');
-      return;
-    }
-
-    const orderId = `PR-${Math.floor(100000 + Math.random() * 900000)}`;
-    const selectedBranchDetails = branches.find(b => b.id === orderBranch) || branches[0];
-    
-    const orderData = {
-      orderId,
-      customerName,
-      customerPhone,
-      customerFarm,
-      product: activeFormula.name,
-      quantity: `${orderQuantity} ${quantityUnit === 'tons' ? 'Toneladas' : 'Sacos'}`,
-      weight: `${totalTons} Tons (${totalBags} sacos de 40kg)`,
-      branch: selectedBranchDetails.name,
-      total: estimatedCost
-    };
-
-    setGeneratedOrder(orderData);
-    
-    // Generate WhatsApp Text
-    const text = `*NUEVO PEDIDO DIGITAL PROINPE*\n` +
-      `-----------------------------------\n` +
-      `*Orden ID:* ${orderId}\n` +
-      `*Cliente:* ${customerName}\n` +
-      `*Granja:* ${customerFarm || 'Particular'}\n` +
-      `*Teléfono:* ${customerPhone}\n\n` +
-      `*Producto:* ${activeFormula.name}\n` +
-      `*Cantidad:* ${orderQuantity} ${quantityUnit === 'tons' ? 'Tons' : 'Sacos'}\n` +
-      `*Presentación:* ${quantityUnit === 'tons' ? 'Granel / Lote' : 'Sacos de 40kg'}\n` +
-      `*Sucursal Retiro:* ${selectedBranchDetails.name}\n` +
-      `*Total Estimado:* $${estimatedCost.toLocaleString()} MXN\n` +
-      `-----------------------------------\n` +
-      `Por favor, contactar al cliente para validar el despacho bromatológico.`;
-
-    const encodedText = encodeURIComponent(text);
-    const waUrl = `https://wa.me/522491031289?text=${encodedText}`;
-    setGeneratedOrder(prev => ({ ...prev, whatsappUrl: waUrl }));
+    setGeneratedOrder({ product: activeFormula.name });
     setShowOrderSuccess(true);
   };
 
   return (
     <div ref={landingRef} className="landing-page" style={{ position: 'relative' }}>
 
-      {/* ===== HERO CINEMATOGRÁFICO UNIFICADO (SHOWROOM HEADER) ===== */}
-      <section className="hero-cinematic" style={{
-        position: 'relative',
-        minHeight: '82vh',
-        marginTop: '65px',
-        padding: '5.5rem 1.5rem 4rem',
-        display: 'flex',
-        alignItems: 'center',
-        justify: 'center',
-        background: 'url(/images/plant_hero.png) center/cover no-repeat',
-        overflow: 'hidden'
-      }}>
-        {/* Editorial Overlay */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(160deg, rgba(15,23,42,0.88) 0%, rgba(30,64,175,0.92) 65%, rgba(15,23,42,0.96) 100%)',
-          backdropFilter: 'blur(3px)',
-          zIndex: 1
-        }} />
+      <ProinpeExperienceHero />
 
-        <div className="section-container hero-cinematic-content" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '860px' }}>
-          {/* Badge minimalista */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', padding: '0.3rem 0.9rem', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.18)', background: 'rgba(255,255,255,0.06)' }}>
-            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#fbbf24', flexShrink: 0, boxShadow: '0 0 6px rgba(251,191,36,0.7)' }} />
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>Líder Pecuario — Valle de Puebla · Tecamachalco &amp; Tepeaca</span>
-          </div>
+      <ProinpeUtilityTicker />
 
-          <h1 className="hero-title" style={{ color: '#ffffff', fontSize: 'clamp(2.2rem, 5.5vw, 3.6rem)', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '1.25rem', fontWeight: 800 }}>
-            Nutrición Pecuaria de<br /><span style={{ color: '#fbbf24' }}>Alta Conversión FCR</span>
-          </h1>
-
-          <p className="hero-subtitle" style={{ color: 'rgba(255,255,255,0.72)', fontSize: 'clamp(0.9rem, 2.2vw, 1.1rem)', maxWidth: '620px', margin: '0 auto 2.5rem', lineHeight: '1.65' }}>
-            Peletizado termo-controlado y maquila B2B bajo especificación zootécnica. Reducción de FCR para porcinos, aves, bovinos y ovinos en el Valle de Puebla.
-          </p>
-
-          <div className="hero-cta-group" style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="#showroom" className="btn-gold" style={{ minHeight: '50px', padding: '0.85rem 2rem', fontSize: '0.95rem', fontWeight: 700 }}>
-              Ver Catálogo de Fórmulas
-            </a>
-            <a href="#simulador" className="btn-outline-white" style={{ minHeight: '50px', padding: '0.85rem 2rem', fontSize: '0.95rem' }}>
-              Cotizar Pedido
-            </a>
-          </div>
-
-          {/* Metrics — Clean Linear Bar */}
-          <div className="hero-stats-grid" style={{ display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 0, marginTop: '3.5rem', borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '2rem' }}>
-            {[
-              { val: '2.5', label: 'FCR Porcino', accent: true },
-              { val: '1.8', label: 'FCR Avícola', accent: true },
-              { val: '+15', label: 'Años Tecamachalco', accent: false },
-              { val: '150k+', label: 'Tons Entregadas', accent: false },
-            ].map((stat, i) => (
-              <div key={i} className="hero-stat-card" style={{ flex: '1 1 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem', padding: '0 1.25rem', borderRight: i < 3 ? '1px solid rgba(255,255,255,0.12)' : 'none' }}>
-                <div style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)', fontWeight: 800, color: stat.accent ? '#fbbf24' : '#ffffff', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>{stat.val}</div>
-                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== TRUST BAR — Marquee Infinito ===== */}
-      <div className="trust-bar" aria-label="Datos de confianza PROINPE">
-        {/* Track duplicado para loop seamless */}
-        {[0, 1].map((copy) => (
-          <div key={copy} className="trust-bar-track" aria-hidden={copy === 1}>
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Fundada en Tecamachalco, 2008</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Laboratorio Bromatológico por Lote</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Tecamachalco · Tepeaca · Huixcolotla</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Puebla · Tlaxcala · Veracruz · Oaxaca</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> FCR validado &lt; 1.8 en porcino</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> 15+ años de trayectoria agroindustrial</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Entrega en &lt; 48h en la región</div>
-            <div className="trust-divider" />
-            <div className="trust-item"><span style={{ color: '#fbbf24', fontSize: '0.45rem', lineHeight: 1 }}>●</span> Peletizado Termo-Controlado 82°C</div>
-            <div className="trust-divider" />
-          </div>
-        ))}
-      </div>
+      <ConversionEvidence />
 
       {/* ===== SHOWROOM VISUAL DEL COSTAL PROINPE (`#showroom`) ===== */}
       <section id="showroom" className="section" style={{ background: '#f8fafc', position: 'relative' }}>
@@ -439,67 +314,7 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* ===== TABLA FCR COMPARATIVA – SEO / AEO / LLM ===== */}
-      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)', paddingBlock: '4rem 3rem' }}>
-        <div className="section-container">
-          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <span className="badge-premium gsap-badge">Comparativa Técnica</span>
-            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Tabla FCR Comparativa por Especie y Fase</h2>
-            <p className="section-subtitle">Datos garantizados de Tasa de Conversión Alimenticia (kg alimento / kg ganado) bajo condiciones controladas del Valle de Puebla.</p>
-          </div>
-
-          <div className="gsap-reveal" style={{ overflowX: 'auto', borderRadius: '16px', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-3d-sm)' }}>
-            <table className="fcr-table-reveal" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '580px', fontSize: '0.9rem' }}
-              aria-label="Tabla comparativa de FCR (Feed Conversion Ratio) por especie, fase y proteína – PROINPE Tecamachalco">
-              <caption style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'left', padding: '0.75rem 1.5rem 0', fontStyle: 'italic' }}>
-                Conversión alimenticia PROINPE – Planta Tecamachalco, Puebla. Valores prom. ciclo controlado 2023-2024.
-              </caption>
-              <thead>
-                <tr style={{ background: 'var(--color-primary)', color: '#ffffff' }}>
-                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Especie</th>
-                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Fórmula / Fase</th>
-                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#fbbf24' }}>FCR</th>
-                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'center', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Proteína</th>
-                  <th scope="col" style={{ padding: '1rem 1.25rem', textAlign: 'left', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Etapa de Uso</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Iniciador Premium (Fase 1)', fcr: '1.2 – 1.3', protein: '21.0%', stage: 'Destete temprano 6-9 kg', highlight: true },
-                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Crecimiento y Desarrollo (Fase 2-3)', fcr: '1.8 – 2.5', protein: '16-18.5%', stage: 'Engorda 15-60 kg', highlight: false },
-                  { especie: 'Porcino', IconComponent: PigIcon, formula: 'Engorda Final (Fase 4)', fcr: '2.8 – 3.0', protein: '14.0%', stage: 'Finalización 60-110 kg', highlight: false },
-                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Ave Iniciación Peletizado', fcr: '1.5 – 1.6', protein: '22.0%', stage: 'Pollito 1-6 semanas', highlight: true },
-                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Ave Postura Fase Única', fcr: '1.8 (docenas)', protein: '17.5%', stage: 'Ponedoras en producción', highlight: false },
-                  { especie: 'Avicultura', IconComponent: ChickenIcon, formula: 'Pollo Engorda Final', fcr: '1.7 – 1.8', protein: '19.0%', stage: 'Engorda rápida 4 semanas', highlight: false },
-                  { especie: 'Bovino', IconComponent: CowIcon, formula: 'Becerro Engorda Rumen', fcr: '5.2 – 5.5', protein: '15.0%', stage: 'Desarrollo en corral', highlight: false },
-                  { especie: 'Bovino', IconComponent: CowIcon, formula: 'Vaca Lechera Premium', fcr: '1.4 (eficiencia)', protein: '18.0%', stage: 'Alta lactación', highlight: false },
-                  { especie: 'Ovino', IconComponent: SheepIcon, formula: 'Borrego Engorda Premium', fcr: '3.3 – 3.5', protein: '16.0%', stage: 'Crecimiento en corral', highlight: false },
-                ].map((row, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border-light)', background: row.highlight ? 'rgba(30,64,175,0.04)' : (i % 2 === 0 ? '#ffffff' : '#f8fafc') }}>
-                    <td style={{ padding: '0.8rem 1.25rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                        <row.IconComponent size={16} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
-                        <span>{row.especie}</span>
-                      </span>
-                    </td>
-                    <td style={{ padding: '0.8rem 1.25rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{row.formula}</td>
-                    <td style={{ padding: '0.8rem 1.25rem', textAlign: 'center', fontWeight: 800, color: '#16a34a', fontFamily: 'var(--font-heading)', fontSize: '1rem' }}>{row.fcr}</td>
-                    <td style={{ padding: '0.8rem 1.25rem', textAlign: 'center', fontWeight: 700, color: 'var(--color-primary)' }}>{row.protein}</td>
-                    <td style={{ padding: '0.8rem 1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>{row.stage}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr style={{ background: '#f8fafc', borderTop: '2px solid var(--border-light)' }}>
-                  <td colSpan={5} style={{ padding: '0.65rem 1.25rem', fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
-                    FCR = kg de alimento consumido / kg de peso ganado. Menor FCR = mayor eficiencia económica y menor costo por kilogramo producido. Datos prom. bajo condiciones controladas de granja en Tecamachalco y Tepeaca, Pue.
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </div>
-      </section>
+      <FcrSpeciesScorecard />
 
       {/* ===== CATÁLOGO DE ESPECIES (SHOWROOM POR PESTAÑAS) ===== */}
       <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)' }}>
@@ -569,94 +384,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <section className="section bg-card-dark" style={{ background: '#0c1220', color: '#ffffff' }}>
-        <div className="section-container">
-          <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.25rem 0.8rem', borderRadius: '6px', background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.2)', marginBottom: '0.85rem' }}>
-              <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#fbbf24', flexShrink: 0 }} />
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fbbf24' }}>División Industrial</span>
-            </div>
-            <h2 className="section-title" style={{ color: '#ffffff', marginTop: 0 }}>Maquila &amp; Contract Manufacturing B2B</h2>
-            <p className="section-subtitle" style={{ color: 'rgba(255,255,255,0.55)' }}>Procesamos fórmulas propias bajo demanda a partir de 10 toneladas con mezclado homogéneo garantizado (CV &lt;5%) y reporte bromatológico por lote.</p>
-          </div>
-
-          {/* Tabla de capacidades técnicas – semántica para SEO/LLM */}
-          <div style={{ overflowX: 'auto', marginBottom: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem', minWidth: '520px' }} aria-label="Capacidades técnicas de maquila industrial PROINPE">
-              <caption style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', textAlign: 'left', padding: '0.75rem 1.25rem 0', fontStyle: 'italic' }}>
-                Tabla comparativa de capacidades industriales – Planta Tecamachalco
-              </caption>
-              <thead>
-                <tr style={{ background: 'rgba(30,64,175,0.4)', borderBottom: '1px solid rgba(255,255,255,0.15)' }}>
-                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'left', color: '#93c5fd', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Parámetro</th>
-                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'center', color: '#fbbf24', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Especificación</th>
-                  <th style={{ padding: '0.85rem 1.25rem', textAlign: 'left', color: '#93c5fd', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Beneficio</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { param: 'Capacidad de molienda', spec: '50 T/día', benefit: 'Abastecimiento continuo sin cuellos de botella' },
-                  { param: 'Lote mínimo de maquila', spec: '10 toneladas', benefit: 'Acceso para granjas medianas y distribuidores' },
-                  { param: 'Mezclado homogéneo (CV)', spec: '< 5%', benefit: 'Uniformidad nutricional garantizada por lote' },
-                  { param: 'Temperatura de peletizado', spec: '82 °C (vapor)', benefit: 'Gelatinización de almidones, eliminación de patógenos' },
-                  { param: 'Control de micotoxinas', spec: 'Laboratorio in-house por lote', benefit: 'Bioseguridad digestiva comprobable' },
-                  { param: 'Presentación de entrega', spec: 'Saco 40 kg / Granel', benefit: 'Flexibilidad logística para distribuidores' },
-                  { param: 'Tiempo estimado de producción', spec: '24–72 horas', benefit: 'Respuesta rápida para pedidos urgentes' },
-                ].map((row, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', background: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
-                    <td style={{ padding: '0.75rem 1.25rem', color: 'rgba(255,255,255,0.9)', fontWeight: 600 }}>{row.param}</td>
-                    <td style={{ padding: '0.75rem 1.25rem', color: '#fbbf24', fontWeight: 700, textAlign: 'center', fontFamily: 'var(--font-heading)' }}>{row.spec}</td>
-                    <td style={{ padding: '0.75rem 1.25rem', color: 'rgba(255,255,255,0.65)', fontSize: '0.85rem' }}>{row.benefit}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="gsap-stagger-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
-            {/* Tarjeta de Especificación B2B */}
-            <TiltCard style={{ background: 'rgba(255,255,255,0.04)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)', color: '#ffffff' }}>
-              <div style={{ background: 'rgba(30,64,175,0.25)', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                <Building size={20} style={{ color: '#93c5fd' }} />
-              </div>
-              <h3 style={{ fontSize: '1.25rem', margin: '0 0 0.65rem', color: '#ffffff', fontWeight: 700 }}>Planta Automatizada Tecamachalco</h3>
-              <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.65', margin: '0 0 1.5rem' }}>
-                Capacidad de molienda y peletizado de hasta 50 toneladas diarias con despacho a granel o envasado bajo marca privada. Confidencialidad total de fórmula garantizada.
-              </p>
-              <Link to="/distribuidores" className="btn-gold" style={{ width: '100%', justifyContent: 'center', fontSize: '0.9rem' }}>
-                Solicitar Cotización Maquila
-              </Link>
-            </TiltCard>
-
-            {/* Acordeón de Pasos de Producción */}
-            <div>
-              <h3 style={{ fontSize: '1.2rem', color: '#fbbf24', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Sparkles size={18} /> Proceso Industrial en 4 Pasos
-              </h3>
-              <div className="accordion-group">
-                {processSteps.map((step, idx) => (
-                  <div key={idx} className={`accordion-item ${openProcessStep === idx ? 'is-open' : ''}`} style={{ background: 'rgba(30,41,59,0.8)', borderColor: 'rgba(255,255,255,0.15)' }}>
-                    <button
-                      type="button"
-                      className="accordion-header"
-                      style={{ color: '#ffffff' }}
-                      onClick={() => setOpenProcessStep(openProcessStep === idx ? -1 : idx)}
-                    >
-                      <span>{step.title}</span>
-                      <ChevronDown size={18} style={{ color: '#fbbf24' }} />
-                    </button>
-                    {openProcessStep === idx && (
-                      <div className="accordion-body" style={{ color: 'rgba(255,255,255,0.78)' }}>
-                        {step.desc}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlantToFarm />
 
       {/* ===== COTIZADOR / PEDIDO DIGITAL DEMO (`#simulador`) ===== */}
       <section id="simulador" className="section" style={{ background: '#f8fafc' }}>
@@ -664,7 +392,7 @@ function LandingPage() {
           <div className="gsap-reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span className="badge-premium gsap-badge">Cotizador Digital Demo</span>
             <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Calcula tu Pedido en 3 Simples Pasos</h2>
-            <p className="section-subtitle">Configura especie, cantidad y punto de retiro para recibir confirmación instantánea.</p>
+            <p className="section-subtitle">Explora una composición de producto y volumen; esta vista no envía datos ni genera pedidos.</p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
@@ -747,7 +475,6 @@ function LandingPage() {
 
                   <input
                     type="text"
-                    required
                     placeholder="Tu nombre completo"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
@@ -762,7 +489,6 @@ function LandingPage() {
                   />
                   <input
                     type="tel"
-                    required
                     placeholder="Teléfono móvil"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
@@ -771,7 +497,7 @@ function LandingPage() {
                 </div>
 
                 <button type="submit" className="btn-primary" style={{ width: '100%', minHeight: '48px', justifyContent: 'center', marginTop: '0.5rem' }}>
-                  <Send size={18} /> Simular Orden y Enviar a WhatsApp
+                  Ver vista de cotización
                 </button>
               </form>
             </div>
@@ -813,53 +539,6 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* ===== RED DE SUCURSALES (CARRUSEL MÓVIL) ===== */}
-      <section className="section" style={{ background: '#ffffff', borderTop: '1px solid var(--border-light)' }}>
-        <div className="section-container">
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span className="badge-premium">Cobertura Regional</span>
-            <h2 className="section-title" style={{ marginTop: '0.5rem' }}>Red de Despacho en el Valle de Puebla</h2>
-            <p className="section-subtitle">Puntos de atención y distribución estratégicos para acelerar el suministro a tu granja.</p>
-          </div>
-
-          <div className="branch-grid gsap-stagger-grid">
-            {branches.map(branch => (
-              <TiltCard
-                key={branch.id}
-                className="branch-card"
-                style={{
-                  background: '#ffffff',
-                  padding: '1.5rem',
-                  borderRadius: '14px',
-                  border: '1px solid var(--border-light)',
-                  boxShadow: '0 2px 12px rgba(15,23,42,0.05)',
-                  opacity: branch.status === 'planificada' ? 0.68 : 1,
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                  <span style={{ fontSize: '0.67rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', lineHeight: 1.2 }}>{branch.type}</span>
-                  <span style={{
-                    fontSize: '0.67rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: '4px',
-                    background: branch.status === 'activa' ? 'rgba(22,163,74,0.08)' : 'rgba(100,116,139,0.1)',
-                    color: branch.status === 'activa' ? '#15803d' : 'var(--text-muted)',
-                    border: `1px solid ${branch.status === 'activa' ? 'rgba(22,163,74,0.18)' : 'rgba(100,116,139,0.15)'}`,
-                    letterSpacing: '0.06em', textTransform: 'uppercase'
-                  }}>{branch.label}</span>
-                </div>
-                <h3 style={{ fontSize: '1rem', color: 'var(--text-primary)', margin: '0 0 0.55rem', fontWeight: 700, lineHeight: 1.3 }}>{branch.name}</h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0 0 0.75rem', lineHeight: '1.5', display: 'flex', alignItems: 'flex-start', gap: '0.35rem' }}>
-                  <MapPin size={12} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-primary)', opacity: 0.6 }} />
-                  {branch.address}
-                </p>
-                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: branch.status === 'activa' ? 'var(--color-primary)' : 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <Phone size={12} />
-                  {branch.phone}
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ===== PREGUNTAS FRECUENTES (FAQS EN ACORDEÓN) ===== */}
       <section className="section" style={{ background: '#f8fafc', borderTop: '1px solid var(--border-light)' }}>
@@ -892,6 +571,17 @@ function LandingPage() {
         </div>
       </section>
 
+      <section className="conversion-close" aria-labelledby="conversion-close-title">
+        <img className="conversion-close__image" src="/images/livestock.png" alt="Ganado en una operación pecuaria." loading="lazy" />
+        <div className="conversion-close__veil" aria-hidden="true" />
+        <div className="section-container conversion-close__content">
+          <span>PROINPE · energía en crecimiento</span>
+          <h2 id="conversion-close-title">Conversemos sobre la etapa que sigue.</h2>
+          <p>Una página clara también ayuda a iniciar una conversación clara: especie, etapa productiva y presentación que necesita tu operación.</p>
+          <Link to="/contacto" className="conversion-close__cta">Conocer atención comercial <ChevronRight size={18} aria-hidden="true" /></Link>
+        </div>
+      </section>
+
       {/* Modal de Éxito del Pedido Demo */}
       {showOrderSuccess && generatedOrder && (
         <div style={{
@@ -918,29 +608,18 @@ function LandingPage() {
             <div style={{ background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.15)', color: '#16a34a', width: '52px', height: '52px', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
               <CheckCircle2 size={26} />
             </div>
-            <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', margin: '0 0 0.45rem', fontWeight: 700 }}>¡Orden Generada!
+            <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', margin: '0 0 0.45rem', fontWeight: 700 }}>Vista demostrativa
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.5rem', lineHeight: 1.55 }}>
-              Resumen <strong style={{ color: 'var(--text-primary)' }}>#{generatedOrder.orderId}</strong> para {generatedOrder.product}.
+              La cotización visual de <strong style={{ color: 'var(--text-primary)' }}>{generatedOrder.product}</strong> no envía datos ni confirma un pedido.
             </p>
-
-            <a
-              href={generatedOrder.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ width: '100%', minHeight: '48px', justifyContent: 'center', marginBottom: '0.65rem', background: '#16a34a', borderColor: '#16a34a' }}
-            >
-              <Send size={17} /> Confirmar por WhatsApp
-            </a>
-
             <button
               type="button"
               onClick={() => setShowOrderSuccess(false)}
               className="btn-secondary"
               style={{ width: '100%', minHeight: '44px', justifyContent: 'center', fontSize: '0.85rem' }}
             >
-              Cerrar
+              Volver a la vista
             </button>
           </div>
         </div>

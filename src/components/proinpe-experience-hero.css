@@ -1,0 +1,366 @@
+.proinpe-experience {
+  padding: clamp(0.7rem, 1.6vw, 1.35rem);
+  background: #f4f6f8;
+}
+
+.proinpe-experience__canvas {
+  position: relative;
+  min-height: min(780px, calc(100svh - 2.7rem));
+  overflow: hidden;
+  border-radius: clamp(22px, 2.1vw, 32px);
+  background: #062652;
+  color: #fff;
+  isolation: isolate;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.proinpe-experience__canvas:focus-visible {
+  box-shadow: 0 0 0 3px #e4a411, 0 0 0 7px rgba(6, 38, 82, 0.32);
+}
+
+.proinpe-experience__background,
+.proinpe-experience__scrim,
+.proinpe-experience__grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.proinpe-experience__background {
+  z-index: -3;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.08) brightness(0.86);
+  will-change: opacity, transform;
+}
+
+.proinpe-experience__scrim {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(2, 20, 52, 0.92) 0%, rgba(3, 33, 75, 0.71) 43%, rgba(4, 25, 59, 0.3) 100%),
+    linear-gradient(0deg, rgba(2, 17, 43, 0.62) 0%, transparent 45%);
+}
+
+.proinpe-experience__grain {
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.48) 0.55px, transparent 0.65px);
+  background-size: 5px 5px;
+  mix-blend-mode: soft-light;
+}
+
+.proinpe-experience__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 1.8rem) clamp(1rem, 3.2vw, 3.2rem) clamp(1.3rem, 3vw, 2.7rem);
+}
+
+.proinpe-experience__stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  width: min(100%, 1120px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.proinpe-experience__view {
+  width: 100%;
+  min-width: 0;
+}
+
+.proinpe-experience__home {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.proinpe-experience__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(1, 17, 43, 0.36);
+  color: #ffe084;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.proinpe-experience__view h1 {
+  max-width: 920px;
+  margin: 1rem auto 0;
+  color: #fff;
+  font-size: clamp(2.65rem, 6.8vw, 6.1rem);
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  line-height: 0.96;
+  text-shadow: 0 4px 24px rgba(0, 9, 30, 0.25);
+  text-wrap: balance;
+}
+
+.proinpe-experience__view p {
+  max-width: 640px;
+  margin: 1.25rem auto 0;
+  color: rgba(255, 255, 255, 0.91);
+  font-size: clamp(0.94rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.proinpe-experience__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.proinpe-experience__primary-action,
+.proinpe-experience__secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 999px;
+  font-size: 0.87rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.proinpe-experience__primary-action {
+  gap: 0.65rem;
+  padding: 0.48rem 0.52rem 0.48rem 1.25rem;
+  background: #e4a411;
+  color: #092a5b;
+  box-shadow: 0 12px 28px rgba(0, 12, 33, 0.22);
+}
+
+.proinpe-experience__primary-action > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #154d9b;
+}
+
+.proinpe-experience__secondary-action {
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-body);
+  backdrop-filter: blur(8px);
+}
+
+.proinpe-experience__primary-action:hover,
+.proinpe-experience__secondary-action:hover {
+  transform: translateY(-2px);
+}
+
+.proinpe-experience__primary-action:hover { background: #f0b317; }
+.proinpe-experience__secondary-action:hover { background: rgba(255, 255, 255, 0.2); }
+
+.proinpe-experience__lower {
+  width: min(100%, 1120px);
+  margin: auto auto 0;
+}
+
+.proinpe-experience__proof {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.proinpe-experience__proof p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 245px;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(1, 17, 43, 0.56);
+  color: #fff;
+  font-size: 0.71rem;
+  line-height: 1.25;
+  backdrop-filter: blur(12px);
+}
+
+.proinpe-experience__proof-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  color: #ffd45a;
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+.proinpe-experience__proof ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.proinpe-experience__proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(1, 17, 43, 0.39);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+.proinpe-experience__proof li span {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4a411;
+  color: #082b5f;
+}
+
+.proinpe-experience__rail {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.23);
+}
+
+.proinpe-experience__rail-count {
+  min-width: 3.4rem;
+  color: #fff;
+  font: 800 0.78rem/1 var(--font-body);
+  letter-spacing: 0.08em;
+}
+
+.proinpe-experience__rail-count span { color: rgba(255, 255, 255, 0.58); }
+
+.proinpe-experience__rail-progress {
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.proinpe-experience__rail-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #e4a411;
+  transition: width 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proinpe-experience__rail-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.proinpe-experience__rail-actions button {
+  min-height: 34px;
+  padding: 0.38rem 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  font: 750 0.7rem/1 var(--font-body);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.proinpe-experience__rail-actions button:hover,
+.proinpe-experience__rail-actions button:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffe084;
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .proinpe-experience { padding: 0; }
+
+  .proinpe-experience__canvas {
+    min-height: min(730px, 100svh);
+    border-radius: 0 0 26px 26px;
+  }
+
+  .proinpe-experience__inner { padding: 1rem 1rem 1.25rem; }
+  .proinpe-experience__view h1 { font-size: clamp(2.4rem, 12.2vw, 4rem); }
+  .proinpe-experience__view p { max-width: 34rem; font-size: 0.9rem; }
+  .proinpe-experience__actions { margin-top: 1.35rem; }
+  .proinpe-experience__actions > * { width: 100%; }
+
+  .proinpe-experience__proof {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 1.4rem;
+  }
+
+  .proinpe-experience__proof p { max-width: none; }
+
+  .proinpe-experience__proof ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .proinpe-experience__proof li { flex: 0 0 auto; }
+
+  .proinpe-experience__rail {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+
+  .proinpe-experience__rail-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  .proinpe-experience__rail-actions button {
+    min-height: 44px;
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proinpe-experience__background,
+  .proinpe-experience__rail-progress > span,
+  .proinpe-experience__primary-action,
+  .proinpe-experience__secondary-action,
+  .proinpe-experience__rail-actions button { transition: none; }
+}

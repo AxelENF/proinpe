@@ -1,73 +1,81 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import './proinpe-editorial-header.css';
 import '../navbar-mobile.css';
 
-function Navbar() {
+const navigationItems = [
+  { to: '/', label: 'Inicio' },
+  { to: '/nosotros', label: 'Nosotros' },
+  { to: '/procesos', label: 'Procesos' },
+  { to: '/productos', label: 'Catálogo' },
+  { to: '/herramientas', label: 'Herramientas' },
+  { to: '/contacto', label: 'Contacto' },
+];
+
+function Navbar({ variant = 'surface' }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const location = useLocation();
   const mobileMenuId = 'mobile-navigation';
 
-  const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  React.useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
-  const isActive = (path) => {
-    return location.pathname === path ? 'active' : '';
-  };
+  const toggleMenu = () => setIsMobileMenuOpen((isOpen) => !isOpen);
+  const closeMenu = () => setIsMobileMenuOpen(false);
+  const isActive = (path) => location.pathname === path ? 'active' : '';
 
   return (
-    <header className="navbar">
-      <div className="navbar-container">
-        <Link to="/" className="brand-logo">
-          <img
-            className="brand-logo-image"
-            src="/images/proinpe-brand-logo-blue-gold.png"
-            alt="Símbolo oficial PROINPE"
-            width="56"
-            height="56"
-          />
-          <div className="brand-copy">
-            <span className="brand-title">PROINPE</span>
-            <span className="brand-subtitle">Proveedora de Insumos Pecuarios</span>
-            <span className="navbar-geo-sub">Tecamachalco, Puebla · Est. 2008</span>
-          </div>
-        </Link>
-
-        {/* Desktop Menu */}
-        <nav className="desktop-menu">
-          <Link to="/" className={`nav-link ${isActive('/')}`}>Inicio</Link>
-          <Link to="/nosotros" className={`nav-link ${isActive('/nosotros')}`}>Nosotros</Link>
-          <Link to="/procesos" className={`nav-link ${isActive('/procesos')}`}>Procesos</Link>
-          <Link to="/productos" className={`nav-link ${isActive('/productos')}`}>Catálogo</Link>
-          <Link to="/herramientas" className={`nav-link ${isActive('/herramientas')}`}>Herramientas</Link>
-          <Link to="/contacto" className={`nav-link ${isActive('/contacto')}`}>Contacto</Link>
-          <Link to="/distribuidores" className="btn-primary" style={{ padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}>
-            Distribuidores B2B
+    <header className={`navbar navbar--editorial navbar--${variant}`}>
+      <div className="navbar__frame">
+        <div className="navbar__shell">
+          <Link to="/" className="navbar__brand" aria-label="Ir al inicio de PROINPE">
+            <img className="navbar__brand-symbol" src="/images/proinpe-brand-logo-blue-gold.png" alt="" width="48" height="48" />
+            <span className="navbar__brand-copy">
+              <strong>PROINPE</strong>
+              <small>Insumos pecuarios</small>
+            </span>
           </Link>
-        </nav>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          onClick={toggleMenu}
-          aria-label={isMobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls={mobileMenuId}
-        >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+          <nav className="navbar__desktop-links" aria-label="Navegación principal">
+            {navigationItems.map(({ to, label }) => (
+              <Link key={to} to={to} className={`navbar__link ${isActive(to)}`}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="navbar__menu-toggle mobile-menu-btn"
+            onClick={toggleMenu}
+            aria-label={isMobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls={mobileMenuId}
+          >
+            {isMobileMenuOpen ? <X size={21} strokeWidth={2.4} /> : <Menu size={21} strokeWidth={2.4} />}
+          </button>
+        </div>
+
+        <Link to="/distribuidores" className="navbar__b2b-cta">
+          <span>Distribuidores</span>
+          <strong>B2B</strong>
+          <ArrowUpRight size={16} strokeWidth={2.6} aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <nav id={mobileMenuId} className="mobile-menu fade-in" aria-label="Navegación principal móvil">
-          <Link to="/" onClick={toggleMenu} className={`nav-link ${isActive('/')}`}>Inicio</Link>
-          <Link to="/nosotros" onClick={toggleMenu} className={`nav-link ${isActive('/nosotros')}`}>Nosotros</Link>
-          <Link to="/procesos" onClick={toggleMenu} className={`nav-link ${isActive('/procesos')}`}>Procesos</Link>
-          <Link to="/productos" onClick={toggleMenu} className={`nav-link ${isActive('/productos')}`}>Catálogo</Link>
-          <Link to="/herramientas" onClick={toggleMenu} className={`nav-link ${isActive('/herramientas')}`}>Herramientas</Link>
-          <Link to="/contacto" onClick={toggleMenu} className={`nav-link ${isActive('/contacto')}`}>Contacto</Link>
-          <Link to="/distribuidores" onClick={toggleMenu} className="btn-primary" style={{ textAlign: 'center' }}>Distribuidores B2B</Link>
+          {navigationItems.map(({ to, label }) => (
+            <Link key={to} to={to} onClick={closeMenu} className={`navbar__drawer-link ${isActive(to)}`}>
+              {label}
+            </Link>
+          ))}
+          <Link to="/distribuidores" onClick={closeMenu} className="navbar__drawer-cta">
+            Distribuidores B2B
+            <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+          </Link>
         </nav>
       )}
     </header>

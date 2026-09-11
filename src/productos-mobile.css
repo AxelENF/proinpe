@@ -87,7 +87,8 @@
 
   .product-detail-toggle {
     width: 100%;
-    min-height: 44px;
+    /* Keeps a 44px effective hit area even when its parent card is pressed. */
+    min-height: 50px;
     border: 1px solid var(--border-light);
     border-radius: 10px;
     background: #f8fafc;

@@ -154,8 +154,8 @@ test('keeps a scoped 44px touch-target contract for the mobile navigation', () =
 
   const styles = readFileSync(stylesUrl, 'utf8');
   assert.match(readFileSync(navbarUrl, 'utf8'), /import '\.\.\/navbar-mobile\.css';/);
-  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*\.mobile-menu-btn[^{]*\{[^}]*min-height:\s*44px/s);
-  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*\.mobile-menu\s+a[^{]*\{[^}]*min-height:\s*44px/s);
+  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.mobile-menu-btn[^{]*\{[^}]*min-height:\s*44px/s);
+  assert.match(styles, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.mobile-menu\s+a[^{]*\{[^}]*min-height:\s*(?:4[4-9]|[5-9][0-9])px/s);
 });
 
 test('keeps the mobile toggle and every menu link at least 44px high at 390px and 900px', { timeout: 60_000 }, async (t) => {

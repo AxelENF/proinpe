@@ -1,0 +1,34 @@
+.blur-reveal {
+  margin: 0;
+}
+
+.blur-reveal__visual {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.blur-reveal__segment {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-reveal__segment {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,182 @@
+.scroll-expand-hero {
+  --scroll-expand-navy: #061c4b;
+  --scroll-expand-gold: #f5ba16;
+  position: relative;
+  background: #f6f7f4;
+  color: #fff;
+}
+
+.scroll-expand-hero__track {
+  min-height: 156svh;
+}
+
+.scroll-expand-hero__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.scroll-expand-hero__frame,
+.scroll-expand-hero__scrim,
+.scroll-expand-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.scroll-expand-hero__frame {
+  overflow: hidden;
+  background: var(--scroll-expand-navy);
+  clip-path: inset(8% 8% 8% 8% round 30px);
+  will-change: clip-path;
+}
+
+.scroll-expand-hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.14);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.scroll-expand-hero__scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 17, 50, 0.94) 0%, rgba(3, 24, 67, 0.76) 38%, rgba(3, 22, 58, 0.18) 76%),
+    linear-gradient(0deg, rgba(2, 15, 42, 0.48), transparent 42%);
+}
+
+.scroll-expand-hero__content {
+  z-index: 1;
+  align-self: center;
+  width: min(620px, calc(100% - 14vw));
+  margin-left: 10vw;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  will-change: transform, opacity;
+}
+
+.scroll-expand-hero__eyebrow {
+  margin: 0 0 1.15rem;
+  color: var(--scroll-expand-gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.scroll-expand-hero__title {
+  max-width: 11ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.9rem, 6vw, 6.8rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.91;
+  text-wrap: balance;
+}
+
+.scroll-expand-hero__description {
+  max-width: 47ch;
+  margin: 1.55rem 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.65;
+}
+
+.scroll-expand-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.scroll-expand-hero__hint {
+  position: absolute;
+  z-index: 1;
+  right: clamp(1.5rem, 4vw, 4rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .scroll-expand-hero__track {
+    min-height: 0;
+  }
+
+  .scroll-expand-hero__stage {
+    position: relative;
+    min-height: min(760px, 100svh);
+  }
+
+  .scroll-expand-hero__frame {
+    clip-path: none;
+  }
+
+  .scroll-expand-hero__media {
+    transform: none;
+    object-position: 58% center;
+  }
+
+  .scroll-expand-hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(3, 18, 52, 0.26) 0%, rgba(3, 18, 52, 0.08) 34%, rgba(3, 18, 52, 0.93) 100%),
+      linear-gradient(90deg, rgba(3, 18, 52, 0.48), transparent 84%);
+  }
+
+  .scroll-expand-hero__content {
+    align-self: end;
+    width: auto;
+    margin: 0;
+    padding: 2rem 1.35rem 2.4rem;
+  }
+
+  .scroll-expand-hero__title {
+    max-width: 10ch;
+    font-size: clamp(2.8rem, 13vw, 4.4rem);
+  }
+
+  .scroll-expand-hero__description {
+    max-width: 34ch;
+    margin-top: 1rem;
+    font-size: 0.98rem;
+  }
+
+  .scroll-expand-hero__actions {
+    margin-top: 1.5rem;
+  }
+
+  .scroll-expand-hero__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-expand-hero__track {
+    min-height: 0;
+  }
+
+  .scroll-expand-hero__stage {
+    position: relative;
+    min-height: min(760px, 100svh);
+  }
+
+  .scroll-expand-hero__frame {
+    clip-path: none;
+    will-change: auto;
+  }
+
+  .scroll-expand-hero__media,
+  .scroll-expand-hero__content {
+    transform: none !important;
+    will-change: auto;
+  }
+}

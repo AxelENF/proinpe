@@ -108,17 +108,16 @@ with sync_playwright() as playwright:
         })''')
 
         page.goto(f'{origin}/', wait_until='domcontentloaded')
-        page.wait_for_selector('.b2b-table-scroll')
+        page.wait_for_selector('.conversion-evidence-rail')
         comparison = page.evaluate('''() => {
-          const rail = document.querySelector('.b2b-table-scroll');
-          const hint = document.querySelector('.table-scroll-hint');
+          const rail = document.querySelector('.conversion-evidence-rail');
           return {
             documentScrollWidth: document.documentElement.scrollWidth,
             innerWidth: window.innerWidth,
             railOverflow: getComputedStyle(rail).overflowX,
             railScrollWidth: rail.scrollWidth,
             railClientWidth: rail.clientWidth,
-            hintDisplay: getComputedStyle(hint).display,
+            cardCount: rail.children.length,
           };
         }''')
         results.append({'width': width, 'product': product, 'contact': contact, 'comparison': comparison})
@@ -153,8 +152,7 @@ test('declares the mobile conversion affordances in the three public surfaces', 
   assert.match(contacto, /href="tel:\+522491031289"/);
   assert.match(contacto, /href="mailto:ventas@proinpe\.com\.mx"/);
   assert.match(contacto, /contacto-form-submit/);
-  assert.match(landing, /className="table-scroll-hint"/);
-  assert.match(landing, /aria-describedby="b2b-table-hint"/);
+  assert.match(landing, /<ConversionEvidence\s*\/>/);
 });
 
 test('keeps product, contact and comparison actions usable on compact mobile screens', { timeout: 60_000 }, async (t) => {
@@ -188,9 +186,9 @@ test('keeps product, contact and comparison actions usable on compact mobile scr
       expect(contact.submit > 0 && contact.submit <= width - 32, `${width}px contact submit must fit the content column`);
 
       expect(comparison.documentScrollWidth === width, `${width}px comparison must not horizontally scroll the document`);
-      expect(comparison.railOverflow === 'auto', `${width}px comparison must own horizontal scrolling`);
-      expect(comparison.railScrollWidth > comparison.railClientWidth, `${width}px comparison must be horizontally scrollable`);
-      expect(comparison.hintDisplay !== 'none', `${width}px comparison must show its scroll hint`);
+      expect(comparison.railOverflow === 'auto', `${width}px editorial evidence rail must own horizontal scrolling`);
+      expect(comparison.railScrollWidth > comparison.railClientWidth, `${width}px editorial evidence rail must be horizontally scrollable`);
+      expect(comparison.cardCount >= 3, `${width}px editorial evidence rail must retain its three visual cards`);
     }
 
     assert.deepEqual(failures, [], `P1 mobile conversion contract failed: ${JSON.stringify(results)}`);

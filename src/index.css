@@ -64,7 +64,7 @@ body {
 .app-container {
   display: flex;
   min-height: 100vh;
-  width: 100vw;
+  width: 100%;
 }
 
 /* Main Content Area */
@@ -1015,54 +1015,57 @@ h1, h2, h3, h4 {
   .hero-split-h1 { font-size: 2.2rem; }
 }
 
-/* ===== TRUST BAR — Marquee Infinito ===== */
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
+/* ===== TRUST BAR — línea editorial estática ===== */
 .trust-bar {
-  background: #0a0f1e;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 0.7rem 0;
-  overflow: hidden;        /* clip the overflowing track */
-  position: relative;
-  /* Fade edges */
-  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  background: #07162f;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Inner track — doubled for seamless loop */
-.trust-bar-track {
+.trust-bar::-webkit-scrollbar { display: none; }
+
+.trust-bar__content {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
-  width: max-content;        /* shrink-wrap to content */
-  animation: marquee-scroll 22s linear infinite;
-  will-change: transform;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.7rem);
+  width: max-content;
+  min-width: 100%;
+  min-height: 46px;
+  padding: 0.45rem clamp(1rem, 4vw, 4rem);
 }
 
-.trust-bar-track:hover {
-  animation-play-state: paused;
-}
-
-.trust-item {
-  display: flex;
+.trust-bar__intro,
+.trust-bar__fact {
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.74rem;
-  color: rgba(255,255,255,0.45);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  flex: 0 0 auto;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
-.trust-divider {
-  width: 1px;
-  height: 14px;
-  background: rgba(255,255,255,0.12);
-  flex-shrink: 0;
+.trust-bar__intro {
+  color: #f0b317;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.trust-bar__fact {
+  gap: 0.55rem;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.trust-bar__fact::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0b317;
+  content: '';
 }
 
 /* ===== DISTRIBUTION NETWORK ===== */

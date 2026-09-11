@@ -1,0 +1,237 @@
+.fcr-species-scorecard {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  border-top: 1px solid rgba(7, 29, 73, 0.1);
+  background:
+    linear-gradient(135deg, rgba(21, 69, 175, 0.08), transparent 40%),
+    #ffffff;
+}
+
+.fcr-species-scorecard__intro {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.fcr-species-scorecard__eyebrow {
+  display: inline-flex;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid rgba(21, 69, 175, 0.2);
+  border-radius: 999px;
+  color: #1747b5;
+  background: rgba(21, 69, 175, 0.06);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fcr-species-scorecard h2 {
+  margin: 0.75rem 0 0.65rem;
+  color: #071d49;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.fcr-species-scorecard__intro > p {
+  margin: 0;
+  color: #526178;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.fcr-species-scorecard__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.fcr-species-scorecard__card {
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid rgba(7, 29, 73, 0.14);
+  border-top: 3px solid #f6b700;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(7, 29, 73, 0.07);
+}
+
+.fcr-species-scorecard__card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.fcr-species-scorecard__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 10px;
+  color: #1747b5;
+  background: rgba(21, 69, 175, 0.08);
+}
+
+.fcr-species-scorecard__card h3 {
+  margin: 0;
+  color: #071d49;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  line-height: 1.1;
+}
+
+.fcr-species-scorecard__card-header p {
+  margin: 0.22rem 0 0;
+  color: #61708a;
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.fcr-species-scorecard__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.72rem 0.65rem;
+  margin: 1.1rem 0 0;
+}
+
+.fcr-species-scorecard__metrics > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.fcr-species-scorecard__metrics dt {
+  color: #708099;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.fcr-species-scorecard__metrics dd {
+  margin: 0.22rem 0 0;
+  color: #0a214f;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.fcr-species-scorecard__metrics > div:nth-child(2) dd {
+  color: #1747b5;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+.fcr-species-scorecard__metrics > div:nth-child(3) dd {
+  color: #8a5d00;
+}
+
+.fcr-species-scorecard__details {
+  margin-top: 1rem;
+  border: 1px solid rgba(7, 29, 73, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.fcr-species-scorecard__details > summary {
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  color: #1747b5;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.fcr-species-scorecard__details[open] > summary {
+  border-bottom: 1px solid rgba(7, 29, 73, 0.12);
+}
+
+.fcr-species-scorecard__table-wrap {
+  overflow-x: auto;
+}
+
+.fcr-species-scorecard table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  color: #263752;
+  font-size: 0.8rem;
+}
+
+.fcr-species-scorecard caption {
+  padding: 0.8rem 1rem;
+  color: #61708a;
+  text-align: left;
+  font-size: 0.72rem;
+}
+
+.fcr-species-scorecard th,
+.fcr-species-scorecard td {
+  padding: 0.78rem 0.9rem;
+  border-bottom: 1px solid rgba(7, 29, 73, 0.1);
+  text-align: left;
+}
+
+.fcr-species-scorecard thead th {
+  color: #ffffff;
+  background: #0a214f;
+  font-size: 0.69rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.fcr-species-scorecard tbody th > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #0a214f;
+}
+
+.fcr-species-scorecard tbody td:nth-child(3) {
+  color: #1747b5;
+  font-weight: 800;
+}
+
+.fcr-species-scorecard tbody td:nth-child(4) {
+  color: #8a5d00;
+  font-weight: 800;
+}
+
+.fcr-species-scorecard tfoot td {
+  color: #61708a;
+  background: #f6f8fc;
+  font-size: 0.73rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .fcr-species-scorecard__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .fcr-species-scorecard {
+    padding: 3rem 0;
+  }
+
+  .fcr-species-scorecard__intro {
+    text-align: left;
+  }
+
+  .fcr-species-scorecard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fcr-species-scorecard__card {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcr-species-scorecard * {
+    scroll-behavior: auto;
+  }
+}

@@ -4,8 +4,8 @@
   /* Global mobile viewport & section spacing */
   .landing-page {
     overflow-x: clip;
-    width: 100vw;
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
     box-sizing: border-box;
     padding-bottom: 5rem;
   }
@@ -81,11 +81,6 @@
 
   .landing-page .hero-stat-card div:first-child {
     font-size: 1.4rem !important;
-  }
-
-  /* Trust bar: infinite marquee — CSS animation handles it, no swipe needed */
-  .trust-bar-track {
-    animation-duration: 28s; /* Slightly slower on mobile for readability */
   }
 
   /* Section titles responsive */

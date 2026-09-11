@@ -1,0 +1,209 @@
+.navbar.navbar--editorial {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem clamp(0.9rem, 2.6vw, 2.5rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.navbar.navbar--editorial.navbar--overlay {
+  position: fixed;
+  left: 0;
+}
+
+.navbar__frame {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  width: min(100%, 1220px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.navbar__shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0.42rem 0.52rem 0.42rem 0.68rem;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(2, 23, 63, 0.13);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar__shell::before,
+.navbar__b2b-cta::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  opacity: 0.5;
+  filter: blur(20px);
+}
+
+.navbar__shell::before {
+  inset: -10px -14px;
+  border-radius: 999px;
+  background: rgba(239, 246, 255, 0.38);
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.58rem;
+  min-width: 0;
+  padding: 0.08rem 0.55rem 0.08rem 0.08rem;
+  color: #093c91;
+  text-decoration: none;
+}
+
+.navbar__brand-symbol {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar__brand-copy {
+  display: grid;
+  gap: 0.08rem;
+  line-height: 1;
+}
+
+.navbar__brand-copy strong {
+  color: #1845a5;
+  font: 800 1.16rem/0.95 var(--font-heading);
+  letter-spacing: -0.045em;
+}
+
+.navbar__brand-copy small {
+  color: #cc8118;
+  font: 800 0.52rem/1.15 var(--font-body);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.navbar__desktop-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0.08rem;
+  padding-inline: clamp(0.35rem, 1vw, 1rem);
+}
+
+.navbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.45rem clamp(0.48rem, 0.8vw, 0.82rem);
+  border-radius: 999px;
+  color: #41516b;
+  font: 700 clamp(0.73rem, 0.85vw, 0.84rem)/1 var(--font-body);
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link.active {
+  background: #eaf1ff;
+  color: #1646aa;
+}
+
+.navbar__b2b-cta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.22rem;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 64px;
+  padding: 0.62rem 0.82rem 0.62rem 1.05rem;
+  border-radius: 20px;
+  background: #1646aa;
+  box-shadow: 0 10px 22px rgba(10, 55, 140, 0.2);
+  color: #ffffff;
+  font-family: var(--font-body);
+  line-height: 1;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.navbar__b2b-cta::before {
+  inset: -11px;
+  border-radius: 24px;
+  background: rgba(22, 70, 170, 0.28);
+}
+
+.navbar__b2b-cta span,
+.navbar__b2b-cta strong {
+  grid-column: 1;
+  font-size: 0.72rem;
+}
+
+.navbar__b2b-cta span { align-self: end; font-weight: 700; }
+.navbar__b2b-cta strong { align-self: start; font-size: 0.92rem; }
+.navbar__b2b-cta svg { grid-column: 2; grid-row: 1 / span 2; }
+
+.navbar__b2b-cta:hover,
+.navbar__b2b-cta:focus-visible {
+  background: #0b378e;
+  box-shadow: 0 16px 30px rgba(10, 55, 140, 0.3);
+  transform: translateY(-2px);
+}
+
+.navbar__menu-toggle,
+.navbar__drawer,
+.navbar.navbar--editorial #mobile-navigation {
+  display: none;
+}
+
+/* The real route navigation replaces the prototype controls embedded in the hero. */
+.navbar--overlay + .main-content-public .proinpe-experience__nav {
+  display: none;
+}
+
+.navbar--overlay + .main-content-public .proinpe-experience__inner {
+  padding-top: clamp(6.3rem, 10vw, 8.2rem);
+}
+
+.navbar__link:focus-visible,
+.navbar__b2b-cta:focus-visible,
+.navbar__brand:focus-visible,
+.navbar__drawer-link:focus-visible,
+.navbar__drawer-cta:focus-visible,
+.navbar__menu-toggle:focus-visible {
+  outline: 3px solid rgba(231, 178, 31, 0.9);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1040px) and (min-width: 901px) {
+  .navbar__brand-copy small { display: none; }
+  .navbar__desktop-links { padding-inline: 0.25rem; }
+  .navbar__link { padding-inline: 0.48rem; }
+  .navbar__b2b-cta { min-height: 58px; padding-inline: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__link,
+  .navbar__b2b-cta,
+  .navbar__menu-toggle {
+    transition: none;
+  }
+}
